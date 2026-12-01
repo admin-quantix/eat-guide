@@ -5,653 +5,2243 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GNT EAT Program Guide</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chosen Palette: Warm Neutrals (Beige/Brown) -->
-    <!-- Application Structure Plan: The application is structured as a three-tab SPA (Overview, How to Use, FAQ & Rules) with a persistent top navigation. This structure was chosen over a linear document to align with user tasks. A new employee might use the 'How to Use' wizard, while a recurring user might jump straight to the 'FAQ' to check a specific rule. The 'How to Use' section is an interactive step-by-step wizard. This breaks the complex ordering process into manageable, isolated steps, which is clearer and more engaging than a long document. This information architecture prioritizes task-oriented navigation and user-friendly information discovery. -->
-    <!-- Visualization & Content Choices:
-        - Report Info: 6-step ordering process (Login, Counter, Menu, Checkout, Notify, Pickup). Goal: Organize/Inform. Viz/Method: Interactive Step-by-Step "Wizard" (HTML/CSS/JS) with numbered buttons. Interaction: Click a step number to jump to that step's info. Justification: Breaks a complex process into simple, digestible chunks. Library: Vanilla JS.
-        - Report Info: App Screenshots (Login, Menu, QR, etc.). Goal: Inform/Visualize UI. Viz/Method: Simple HTML/CSS "mock UI" wireframes to represent the app's appearance. Interaction: Static, illustrative. Justification: Provides visual context as intended by the manual without using forbidden image/SVG files. Library: HTML/Tailwind.
-        - Report Info: FAQ & Rules (List of Q&A, list of rules). Goal: Organize/Inform. Viz/Method: HTML Accordion List using `<details>` and `<summary>` tags. Interaction: Click a question (`<summary>`) to reveal the answer. Justification: Standard, clean, space-saving pattern for FAQs, allowing users to scan for their specific question. Library: Native HTML.
-        - Report Info: Counter opening hours. Goal: Inform. Viz/Method: Styled HTML list within the "Step 2" wizard pane. Interaction: Static text. Justification: Clear presentation of simple data. Library: HTML/Tailwind.
-    -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <meta name="description"
+        content="How to use GNT EAT, the Employee Appreciation Tokens app for ordering food and drinks from the on-site GnT café.">
+    <meta name="theme-color" content="#92400e">
+    <meta property="og:title" content="GNT EAT Program Guide">
+    <meta property="og:description"
+        content="Download the app, place orders and pre-orders, and find answers to common questions.">
+    <meta property="og:image" content="android-chrome-512x512.png">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
     <style>
+        /* ---- Palette: the site's original warm amber / cream / stone scheme ---- */
+        :root {
+            --brand: #92400e;
+            /* amber-800: header, buttons */
+            --brand-dark: #78350f;
+            /* amber-900: headings */
+            --brand-deep: #451a03;
+            /* amber-950: footer */
+            --brand-hover: #b45309;
+            /* amber-700 */
+            --page: #fff7ed;
+            /* orange-50: page background */
+            --sand: #fffbeb;
+            /* amber-50: soft panels */
+            --tan: #fef3c7;
+            /* amber-100 */
+            --sand-line: #fde68a;
+            /* amber-200 */
+            --surface: #ffffff;
+            --text: #292524;
+            /* stone-800 */
+            --muted: #57534e;
+            /* stone-600 */
+            --subtle: #78716c;
+            /* stone-500 */
+            --line: #e7e5e4;
+            /* stone-200 */
+            --line-strong: #d6d3d1;
+            /* stone-300 */
+
+            --radius-lg: 20px;
+            --radius: 14px;
+            --radius-sm: 10px;
+            --shadow-sm: 0 1px 2px rgba(69, 26, 3, .06);
+            --shadow: 0 1px 2px rgba(69, 26, 3, .05), 0 8px 24px -8px rgba(69, 26, 3, .14);
+            --shadow-lg: 0 2px 4px rgba(69, 26, 3, .06), 0 24px 48px -16px rgba(69, 26, 3, .25);
+            --container: 1120px;
+            --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
+            margin: 0;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--page);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        .nav-btn {
-            @apply px-4 py-2 rounded-md text-sm font-medium text-amber-100 hover:bg-amber-700 transition-colors;
+        body>main {
+            flex: 1;
         }
 
-        .nav-btn.active {
-            @apply bg-white text-amber-900 shadow-inner;
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
         }
 
-        .page-content {
-            @apply bg-white p-6 md:p-8 rounded-2xl shadow-lg;
+        a {
+            color: var(--brand);
         }
 
-        .wizard-nav-btn {
-            @apply w-12 h-12 md:w-full md:h-auto md:px-6 md:py-4 rounded-full md:rounded-lg text-lg md:text-base font-semibold border-2 border-amber-800 text-amber-800 hover:bg-amber-800 hover:text-white transition-all flex items-center justify-center md:justify-start;
+        h1,
+        h2,
+        h3,
+        h4 {
+            margin: 0;
+            line-height: 1.2;
+            color: var(--brand-dark);
         }
 
-        .wizard-nav-btn.active {
-            @apply bg-amber-800 text-white shadow-md;
+        p {
+            margin: 0;
         }
 
-        .wizard-step {
-            @apply p-1;
+        ul,
+        ol {
+            margin: 0;
+            padding: 0;
         }
 
-        .mock-ui {
-            @apply border-2 border-dashed border-stone-300 bg-stone-50 rounded-lg p-6 mt-6 flex flex-col items-center;
+        :focus-visible {
+            outline: 3px solid var(--brand-hover);
+            outline-offset: 2px;
+            border-radius: 6px;
         }
 
-        .mock-ui-btn {
-            @apply w-full max-w-xs bg-white border border-stone-300 text-stone-700 px-4 py-3 rounded-full shadow-sm text-center font-medium my-2;
+        .container {
+            width: 100%;
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 20px;
         }
 
-        .mock-logo {
-            @apply w-24 h-24 rounded-full bg-amber-800 border-4 border-amber-100 flex items-center justify-center text-white text-4xl font-bold mb-6 shadow-lg;
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
         }
 
-        .mock-qr {
-            @apply w-48 h-48 bg-stone-800 p-3 rounded-lg flex flex-wrap;
+        .skip-link {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            z-index: 100;
+            background: var(--surface);
+            color: var(--brand-dark);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
         }
 
-        .mock-qr-dot {
-            @apply w-3 h-3 bg-white;
+        .skip-link:focus {
+            top: 12px;
         }
 
-        details>summary {
-            list-style: none;
-            cursor: pointer;
+        /* ---------------- Header ---------------- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--brand);
+            color: #fff;
+            box-shadow: 0 1px 0 rgba(255, 255, 255, .06), 0 6px 20px -10px rgba(69, 26, 3, .6);
         }
 
-        details>summary::-webkit-details-marker {
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            min-height: 68px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, .25);
+        }
+
+        .brand-name {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: .01em;
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--tan);
+            opacity: .85;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 4px;
+        }
+
+        .nav-link {
+            color: var(--tan);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: background-color .15s, color .15s;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+        }
+
+        .nav-link[aria-current="page"] {
+            background: #fff;
+            color: var(--brand-dark);
+            font-weight: 600;
+        }
+
+        /* ---------------- Page sections ---------------- */
+        main {
+            padding: 40px 0 72px;
+        }
+
+        .page[hidden] {
             display: none;
         }
 
-        details>summary::before {
-            content: '+';
-            @apply mr-3 font-bold text-amber-800;
+        .page {
+            animation: fade .25s ease-out;
         }
 
-        details[open]>summary::before {
-            content: '−';
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
         }
 
-        .wizard-nav-btn {
+        .page-head {
+            max-width: 720px;
+            margin-bottom: 36px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--brand-hover);
+            margin-bottom: 10px;
+        }
+
+        .page-title {
+            font-family: var(--font-display);
+            font-size: clamp(30px, 4vw, 42px);
+            font-weight: 700;
+            letter-spacing: -.01em;
+        }
+
+        .lead {
+            font-size: 18px;
+            color: var(--muted);
+            margin-top: 14px;
+        }
+
+        .section {
+            margin-top: 56px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .section-intro {
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s;
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-primary {
+            background: var(--brand);
+            color: #fff;
+            box-shadow: 0 6px 16px -6px rgba(146, 64, 14, .6);
+        }
+
+        .btn-primary:hover {
+            background: var(--brand-dark);
+        }
+
+        .btn-ghost {
+            background: var(--surface);
+            color: var(--brand-dark);
+            border-color: var(--line-strong);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--brand);
+            color: var(--brand);
+        }
+
+        .btn[disabled] {
+            opacity: .4;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .icon {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .icon-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: var(--tan);
+            color: var(--brand);
+            margin-bottom: 16px;
+        }
+
+        /* ---------------- Overview ---------------- */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            align-items: center;
+            gap: 48px;
+            padding: 48px;
+            border-radius: 28px;
+            background:
+                radial-gradient(120% 120% at 100% 0%, var(--tan) 0%, rgba(254, 243, 199, 0) 55%),
+                var(--surface);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(34px, 5vw, 52px);
+            font-weight: 700;
+            letter-spacing: -.015em;
+        }
+
+        .hero .lead {
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .hero-art {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-art img {
+            width: min(320px, 100%);
+            border-radius: 50%;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .download {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 32px;
+            align-items: center;
+            padding: 32px;
+            margin-top: 24px;
+        }
+
+        .download-copy .note {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-top: 16px;
+            padding: 12px 14px;
+            background: var(--sand);
+            border: 1px solid var(--sand-line);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .download-copy .note svg {
+            color: var(--brand);
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+        }
+
+        .stores {
+            display: flex;
+            gap: 20px;
+        }
+
+        .store {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--surface);
+            text-decoration: none;
+            transition: border-color .15s, box-shadow .15s, transform .15s;
+        }
+
+        .store:hover {
+            border-color: var(--sand-line);
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .store .qr {
+            width: 150px;
+            height: 150px;
+        }
+
+        .store .badge {
+            width: 150px;
+            height: auto;
+        }
+
+        .feature {
+            padding: 24px;
+        }
+
+        .feature h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .step-num {
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--brand-hover);
+            letter-spacing: .06em;
+            margin-bottom: 6px;
+        }
+
+        .hours {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 22px 24px;
+        }
+
+        .hours .icon-badge {
+            margin: 0;
+        }
+
+        .hours h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .hours p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .hours .time {
+            margin-left: auto;
+            text-align: right;
+            font-weight: 600;
+            color: var(--brand-dark);
+            white-space: nowrap;
+        }
+
+        .hours .time small {
+            display: block;
+            font-weight: 500;
+            color: var(--subtle);
+            font-size: 13px;
+        }
+
+        /* ---------------- How to use (stepper) ---------------- */
+        .stepper {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 10px;
+            position: sticky;
+            top: 92px;
+        }
+
+        .step-tab {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border: 0;
+            border-radius: 12px;
+            background: transparent;
+            font: inherit;
             text-align: left;
-            padding: 3px;
+            color: var(--muted);
+            cursor: pointer;
+            transition: background-color .15s, color .15s;
         }
 
-        .nav-btn.active {
-            font-weight: bold;
+        .step-tab:hover {
+            background: var(--sand);
+            color: var(--text);
         }
 
-        .wizard-nav-btn.active {
+        .step-tab .dot {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+            font-weight: 700;
+            border: 2px solid var(--line-strong);
+            color: var(--subtle);
+            background: var(--surface);
+            transition: all .15s;
+        }
 
-            background-color: #fff;
+        .step-tab .label {
+            font-weight: 600;
+            font-size: 15px;
+            line-height: 1.3;
+        }
+
+        .step-tab .label small {
+            display: block;
+            font-weight: 400;
+            font-size: 13px;
+            color: var(--subtle);
+        }
+
+        .step-tab[aria-selected="true"] {
+            background: var(--tan);
+            color: var(--brand-dark);
+        }
+
+        .step-tab[aria-selected="true"] .dot {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #fff;
+        }
+
+        .step-tab.done .dot {
+            border-color: var(--brand);
+            color: var(--brand);
+        }
+
+        .step-panel {
+            padding: 36px;
+        }
+
+        .step-panel[hidden] {
+            display: none;
+        }
+
+        .step-body {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 36px;
+            align-items: start;
+        }
+
+        .step-body h3 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .step-body .counter {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--brand-hover);
+            margin-bottom: 8px;
+        }
+
+        .prose {
+            color: var(--muted);
+        }
+
+        .prose p+p,
+        .prose p+ul,
+        .prose p+ol,
+        .prose ul+p,
+        .prose ol+p {
+            margin-top: 14px;
+        }
+
+        .prose strong {
+            color: var(--text);
+        }
+
+        .checklist {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .checklist li {
+            position: relative;
+            padding-left: 34px;
+        }
+
+        .checklist li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--tan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2392400e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat;
+        }
+
+        .numbered {
+            list-style: none;
+            counter-reset: n;
+            display: grid;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .numbered li {
+            counter-increment: n;
+            position: relative;
+            padding-left: 38px;
+        }
+
+        .numbered li::before {
+            content: counter(n);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--brand);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+        }
+
+        .mini-hours {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .mini-hours div {
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--sand);
+            border: 1px solid var(--sand-line);
+        }
+
+        .mini-hours strong {
+            display: block;
+            color: var(--brand-dark);
+        }
+
+        .mini-hours span {
+            font-size: 14px;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .pill i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .callout {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--sand);
+            border: 1px solid var(--sand-line);
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .callout svg {
+            width: 20px;
+            height: 20px;
+            color: var(--brand);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .callout strong {
+            color: var(--brand-dark);
+        }
+
+        .shots {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .shot {
+            margin: 0;
+            width: 260px;
+            border-radius: 26px;
+            overflow: hidden;
+            background: var(--surface);
+            border: 6px solid #fff;
+            box-shadow: 0 0 0 1px var(--line), var(--shadow-lg);
+        }
+
+        .shot.wide {
+            border-radius: 16px;
+            border-width: 4px;
+        }
+
+        .step-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line);
+        }
+
+        .progress {
+            flex: 1;
+            max-width: 240px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--line);
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            background: var(--brand);
+            border-radius: inherit;
+            transition: width .25s ease;
+        }
+
+        /* ---------------- Pre-order ---------------- */
+        .timeline {
+            list-style: none;
+            position: relative;
+            display: grid;
+            gap: 20px;
+        }
+
+        .tl-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 32px;
+            padding: 28px 32px;
+            align-items: start;
+        }
+
+        .tl-item h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .tl-item .tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--brand-hover);
+            margin-bottom: 6px;
+        }
+
+        .tl-item.no-shot {
+            grid-template-columns: 1fr;
+        }
+
+        .status-flow {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .status-card {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .status-card .n {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--subtle);
+            letter-spacing: .06em;
+            margin-left: auto;
+        }
+
+        .status-card p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .status-card .shot {
+            width: 100%;
+            max-width: 220px;
+            margin: 20px auto 0;
+            border-radius: 20px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .sub-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--subtle);
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            margin: 28px 0 14px;
+        }
+
+        /* ---------------- FAQ ---------------- */
+        .faq-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .search {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .search svg {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: var(--subtle);
+            pointer-events: none;
+        }
+
+        .search input {
+            width: 100%;
+            font: inherit;
+            font-size: 16px;
+            padding: 14px 16px 14px 46px;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search input:focus {
+            outline: none;
+            border-color: var(--brand);
+            box-shadow: 0 0 0 4px rgba(180, 83, 9, .15);
+        }
+
+        .faq-list {
+            overflow: hidden;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .faq-item:last-child {
+            border-bottom: 0;
+        }
+
+        .faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 24px;
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text);
+            transition: background-color .15s;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary:hover {
+            background: var(--sand);
+        }
+
+        .faq-item summary .chev {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--tan);
+            color: var(--brand);
+            transition: transform .2s;
+        }
+
+        .faq-item summary .chev svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .faq-item[open] summary .chev {
+            transform: rotate(180deg);
+        }
+
+        .faq-item .answer {
+            padding: 0 24px 22px;
+            color: var(--muted);
+            max-width: 680px;
+        }
+
+        .faq-empty {
+            padding: 28px 24px;
+            color: var(--subtle);
+            text-align: center;
+        }
+
+        .rules {
+            padding: 24px;
+            position: sticky;
+            top: 92px;
+        }
+
+        .rules h3 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .rule {
+            display: flex;
+            gap: 14px;
+            padding: 16px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .rule .icon-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            margin: 0;
+        }
+
+        .rule .icon-badge svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .rule h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .rule p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .help-box {
+            margin-top: 8px;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            background: var(--sand);
+            border: 1px solid var(--sand-line);
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .help-box a {
+            font-weight: 600;
+        }
+
+        /* ---------------- Feedback ---------------- */
+        .feedback {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 48px;
+            align-items: center;
+            padding: 48px;
+            background:
+                radial-gradient(120% 120% at 0% 100%, var(--tan) 0%, rgba(254, 243, 199, 0) 55%),
+                var(--surface);
+        }
+
+        .feedback .lead {
+            max-width: 520px;
+        }
+
+        .feedback-qr {
+            text-align: center;
+        }
+
+        .feedback-qr .qr-frame {
+            padding: 16px;
+            background: #fff;
+            border-radius: var(--radius);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+        }
+
+        .feedback-qr img {
+            width: 200px;
+            height: 200px;
+        }
+
+        .feedback-qr p {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--subtle);
+        }
+
+        /* ---------------- Footer ---------------- */
+        .site-footer {
+            background: var(--brand-deep);
+            color: rgba(254, 243, 199, .75);
+            padding: 40px 0;
+            font-size: 14px;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-brand img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+        }
+
+        .footer-brand strong {
+            color: #fff;
+            font-family: var(--font-display);
+            font-size: 17px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(254, 243, 199, .85);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* ---------------- Responsive ---------------- */
+        @media (max-width: 960px) {
+            .grid-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 36px 28px;
+                gap: 28px;
+                text-align: center;
+            }
+
+            .hero-art {
+                order: -1;
+            }
+
+            .hero-art img {
+                width: 180px;
+            }
+
+            .hero .lead {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .download {
+                grid-template-columns: 1fr;
+            }
+
+            .stores {
+                justify-content: center;
+            }
+
+            .stepper {
+                grid-template-columns: 1fr;
+            }
+
+            .step-list {
+                position: static;
+                display: flex;
+                gap: 6px;
+                overflow-x: auto;
+                padding: 8px;
+                scrollbar-width: none;
+            }
+
+            .step-list::-webkit-scrollbar {
+                display: none;
+            }
+
+            .step-list li {
+                flex-shrink: 0;
+            }
+
+            .step-tab {
+                padding: 8px 14px 8px 8px;
+            }
+
+            .step-tab .label small {
+                display: none;
+            }
+
+            .faq-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .rules {
+                position: static;
+            }
+
+            .status-flow {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 6px;
+                padding-top: 10px;
+                padding-bottom: 8px;
+            }
+
+            .brand {
+                justify-content: center;
+            }
+
+            .main-nav {
+                overflow-x: auto;
+                scrollbar-width: none;
+                margin: 0 -20px;
+                padding: 0 20px 2px;
+            }
+
+            .main-nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            .nav-link {
+                font-size: 14px;
+                padding: 7px 12px;
+            }
+
+            main {
+                padding-top: 28px;
+            }
+
+            .grid-2,
+            .grid-4,
+            .status-flow {
+                grid-template-columns: 1fr;
+            }
+
+            .stores {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .step-panel {
+                padding: 24px 20px;
+            }
+
+            .step-body,
+            .tl-item {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .tl-item {
+                padding: 24px 20px;
+            }
+
+            .shots {
+                align-items: center;
+            }
+
+            .shot {
+                width: min(260px, 100%);
+                margin: 0 auto;
+            }
+
+            .step-body h3 {
+                font-size: 24px;
+            }
+
+            .mini-hours {
+                grid-template-columns: 1fr;
+            }
+
+            .hours {
+                flex-wrap: wrap;
+            }
+
+            .hours .time {
+                margin-left: 62px;
+                text-align: left;
+            }
+
+            .feedback {
+                grid-template-columns: 1fr;
+                padding: 32px 24px;
+                text-align: center;
+                gap: 28px;
+            }
+
+            .feedback .lead {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .faq-item summary {
+                padding: 18px;
+            }
+
+            .faq-item .answer {
+                padding: 0 18px 20px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
         }
     </style>
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
 </head>
 
-<body class="bg-orange-50 text-stone-800 min-h-screen">
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="bg-amber-800 text-white shadow-md sticky top-0 z-50">
-        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row justify-between items-center">
-            <h1 class="text-2xl font-bold text-center sm:text-left mb-2 sm:mb-0">GNT EAT Program Guide</h1>
-            <div id="nav-links" class="flex space-x-2 sm:space-x-4">
-                <button class="nav-btn active" data-target="page-overview">Overview</button>
-                <button class="nav-btn" data-target="page-how-to">How to Use</button>
-                <button class="nav-btn" data-target="page-preorder">Pre-order</button>
-                <button class="nav-btn" data-target="page-faq">FAQ & Rules</button>
-                <button class="nav-btn" data-target="page-feedback">Feedback</button>
-            </div>
-        </nav>
+    <!-- Reusable icons -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M14.5 9.5c-.4-.9-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2.1-.6-2.5-1.5M12 6.5V8m0 8v1.5" />
+            </symbol>
+            <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+                <path d="M11 18.5h2" />
+            </symbol>
+            <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z" />
+                <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" />
+                <path d="M8 3.5c0 1 1 1 1 2s-1 1-1 2M12 3.5c0 1 1 1 1 2s-1 1-1 2" />
+            </symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20V10m6 10V4m6 16v-7m4 7H3" />
+            </symbol>
+            <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+            </symbol>
+            <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m5.7 5.7 12.6 12.6" />
+            </symbol>
+            <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+            </symbol>
+            <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.3 7.5 9.5 4.3-1.2 7.5-5 7.5-9.5V6L12 3Z" />
+                <path d="m9 12 2 2 4-4" />
+            </symbol>
+            <symbol id="i-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V8Z" />
+                <path d="M16 9h1.5a2.5 2.5 0 0 1 0 5H16M3 21h16" />
+            </symbol>
+            <symbol id="i-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3Z" />
+                <path d="M12 15v6m-4 0h8M7.5 7h9" />
+            </symbol>
+            <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5m0-8h.01" />
+            </symbol>
+            <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+            </symbol>
+            <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5m6-6-6 6 6 6" />
+            </symbol>
+            <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+            </symbol>
+            <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+            </symbol>
+            <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#overview" aria-label="GNT EAT Program Guide, home">
+                <img src="android-chrome-192x192.png" alt="" width="42" height="42">
+                <span class="brand-name">GNT EAT<span class="brand-sub">Program Guide</span></span>
+            </a>
+            <nav class="main-nav" aria-label="Main">
+                <a class="nav-link" href="#overview" data-page="page-overview">Overview</a>
+                <a class="nav-link" href="#how-to" data-page="page-how-to">How to Use</a>
+                <a class="nav-link" href="#pre-order" data-page="page-preorder">Pre-order</a>
+                <a class="nav-link" href="#faq" data-page="page-faq">FAQ &amp; Rules</a>
+                <a class="nav-link" href="#feedback" data-page="page-feedback">Feedback</a>
+            </nav>
+        </div>
     </header>
 
-    <main class="container mx-auto p-4 sm:p-6 lg:p-8">
+    <main id="main" class="container" tabindex="-1">
 
-        <section id="page-overview" class="page-content">
-            <h2 class="text-3xl font-bold text-amber-900 mb-4 text-center sm:text-center">Welcome to the EAT Program!
-            </h2>
-            <p class="mb-4 text-center sm:text-center"><img src="img/New Eat Logo.png" alt="Eat" width="200"
-                    height="200" class="block mx-auto sm:inline sm:mx-0"></p>
-            <p class="text-lg text-stone-600 mb-10">This guide will help you understand and use the EAT (Employee
-                Appreciation Tokens) program. EAT is an internal program designed to provide all staff and members of
-                the SG organization with "Tokens" to redeem food and beverages from the on-site GnT cafe. Only
-                whitelisted email will be able to login to the app.</p>
-
-            <div class="md:flex md:justify-center md:items-start md:gap-20 mb-6">
-
-                <div class="flex flex-col items-center mb-10">
-                    <p class="mb-4">
-                        <img src="img/qr-google.png" alt="Gnt Eat" width="230" height="230">
-                    </p>
-                    <p>
-                        <a href="https://play.google.com/store/apps/details?id=com.quantix.eat">
-                            <img src="img/google-play.png" alt="Gnt Eat" width="230" height="69">
-                        </a>
-                    </p>
-
+        <!-- ================= OVERVIEW ================= -->
+        <section id="page-overview" class="page" aria-labelledby="overview-title">
+            <div class="hero">
+                <div>
+                    <span class="eyebrow">Employee Appreciation Tokens</span>
+                    <h1 id="overview-title">Welcome to the EAT Program</h1>
+                    <p class="lead">EAT gives every staff member of the SG organisation a monthly allowance of
+                        tokens to redeem food and beverages from the on-site GnT café. Order in the app, pick a time,
+                        and collect when it's ready.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#how-to">Get started
+                            <svg aria-hidden="true">
+                                <use href="#i-arrow-r" />
+                            </svg></a>
+                        <a class="btn btn-ghost" href="#faq">Read the FAQ</a>
+                    </div>
                 </div>
-
-                <div class="flex flex-col items-center">
-                    <p class="mb-4">
-                        <img src="img/qr-apple.png" alt="Gnt Eat" width="230" height="230">
-                    </p>
-                    <p>
-                        <a href="https://apps.apple.com/us/app/gnt-eat/id6752589484">
-                            <img src="img/apple-store.png" alt="Gnt Eat" width="230" height="69">
-                        </a>
-                    </p>
-
+                <div class="hero-art">
+                    <img src="android-chrome-512x512.png" alt="GNT EAT logo" width="320" height="320">
                 </div>
-
             </div>
 
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="bg-amber-50 p-6 rounded-lg border border-amber-200">
-                    <h3 class="text-xl font-semibold text-amber-900 mb-3">How It Works</h3>
-                    <ul class="list-disc list-inside space-y-2 text-stone-700">
-                        <li>You receive a monthly allowance of free tokens.</li>
-                        <li>You use the EAT mobile app to place all orders.</li>
-                        <li>Tokens are used as payment for items from the GnT cafe.</li>
-                        <li>The app manages your balance, orders, and pickups.</li>
-                    </ul>
+            <div class="card download">
+                <div class="download-copy">
+                    <h2 class="section-title">Download the app</h2>
+                    <p class="section-intro" style="margin-bottom:0">Scan a QR code with your phone's camera, or tap
+                        the store badge to install GNT EAT.</p>
+                    <p class="note"><svg aria-hidden="true">
+                            <use href="#i-info" />
+                        </svg><span>Only whitelisted company email addresses can sign in. If you can't log in,
+                            please contact HR.</span></p>
                 </div>
-                <div class="bg-amber-50 p-6 rounded-lg border border-amber-200">
-                    <h3 class="text-xl font-semibold text-amber-900 mb-3">Key Things to Know</h3>
-                    <ul class="list-disc list-inside space-y-2 text-stone-700">
-                        <li><strong>Tokens Expire:</strong> Your token balance is valid for a limited time and will
-                            refresh each month. Use them before they expire!</li>
-                        <li><strong>No Cash Top-Ups:</strong> You cannot add money or buy more tokens.</li>
-                        <li><strong>Personal Use Only:</strong> Tokens are for your own use and cannot be used to sell
-                            items.</li>
-                        <li><strong>No Direct Orders:</strong> All orders must be placed through the mobile app.</li>
-                    </ul>
+                <div class="stores">
+                    <a class="store" href="https://play.google.com/store/apps/details?id=com.quantix.eat"
+                        target="_blank" rel="noopener">
+                        <img class="qr" src="img/qr-google.png" alt="QR code for GNT EAT on Google Play" width="150"
+                            height="150">
+                        <img class="badge" src="img/google-play.png" alt="Get it on Google Play" width="150"
+                            height="45">
+                    </a>
+                    <a class="store" href="https://apps.apple.com/us/app/gnt-eat/id6752589484" target="_blank"
+                        rel="noopener">
+                        <img class="qr" src="img/qr-apple.png" alt="QR code for GNT EAT on the App Store" width="150"
+                            height="150">
+                        <img class="badge" src="img/apple-store.png" alt="Download on the App Store" width="150"
+                            height="45">
+                    </a>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">How it works</h2>
+                <p class="section-intro">Four things to understand before your first order.</p>
+                <div class="grid grid-4">
+                    <div class="card feature">
+                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
+                                <use href="#i-coin" />
+                            </svg></div>
+                        <h3>Monthly tokens</h3>
+                        <p>You receive a free allowance of tokens every month.</p>
+                    </div>
+                    <div class="card feature">
+                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
+                                <use href="#i-phone" />
+                            </svg></div>
+                        <h3>Order in the app</h3>
+                        <p>All orders are placed through the GNT EAT mobile app.</p>
+                    </div>
+                    <div class="card feature">
+                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
+                                <use href="#i-cup" />
+                            </svg></div>
+                        <h3>Pay with tokens</h3>
+                        <p>Tokens are your payment for items from the GnT café.</p>
+                    </div>
+                    <div class="card feature">
+                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
+                                <use href="#i-chart" />
+                            </svg></div>
+                        <h3>All in one place</h3>
+                        <p>The app tracks your balance, orders and pickups.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Opening hours</h2>
+                <p class="section-intro">The two counters open at different times.</p>
+                <div class="grid grid-2">
+                    <div class="card hours">
+                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
+                                <use href="#i-coffee" />
+                            </svg></div>
+                        <div>
+                            <h3>Coffee Counter</h3>
+                            <p>Coffee, tea and café items</p>
+                        </div>
+                        <div class="time">8:30am – 4:30pm<small>Monday – Friday</small><small>Closed on public holidays</small></div>
+                    </div>
+                    <div class="card hours">
+                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
+                                <use href="#i-glass" />
+                            </svg></div>
+                        <div>
+                            <h3>Bar Counter</h3>
+                            <p>Evening drinks and bar menu</p>
+                        </div>
+                        <div class="time">5:00pm – 9:30pm<small>Monday – Friday</small><small>Closed on public holidays</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Key things to know</h2>
+                <p class="section-intro">The ground rules of the program.</p>
+                <div class="grid grid-4">
+                    <div class="card feature">
+                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
+                                <use href="#i-clock" />
+                            </svg></div>
+                        <h3>Tokens expire</h3>
+                        <p>Your balance is valid for a limited time and refreshes each month. Use it before it
+                            expires.</p>
+                    </div>
+                    <div class="card feature">
+                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
+                                <use href="#i-ban" />
+                            </svg></div>
+                        <h3>No cash top-ups</h3>
+                        <p>You can't add money or buy more tokens.</p>
+                    </div>
+                    <div class="card feature">
+                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
+                                <use href="#i-user" />
+                            </svg></div>
+                        <h3>Personal use only</h3>
+                        <p>Tokens are for your own use and can't be used to resell items.</p>
+                    </div>
+                    <div class="card feature">
+                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
+                                <use href="#i-phone" />
+                            </svg></div>
+                        <h3>No counter orders</h3>
+                        <p>The café can't take orders directly. Every order goes through the app.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="page-how-to" class="page-content hidden">
-            <h2 class="text-3xl font-bold text-amber-900 mb-4">How to Use the App: Step-by-Step</h2>
-            <p class="text-lg text-stone-600 mb-8">Follow this guide to learn the entire process, from logging in for
-                the first time to picking up your order. Click on a step to see the details.</p>
+        <!-- ================= HOW TO USE ================= -->
+        <section id="page-how-to" class="page" aria-labelledby="howto-title" hidden>
+            <div class="page-head">
+                <span class="eyebrow">Step-by-step</span>
+                <h1 class="page-title" id="howto-title">How to use the app</h1>
+                <p class="lead">From your first login to collecting your order, in six steps.</p>
+            </div>
 
-            <div class="flex flex-col md:flex-row gap-6 md:gap-8">
-                <nav id="wizard-nav"
-                    class="flex md:flex-col flex-row flex-wrap justify-center md:justify-start md:w-1/4 gap-2">
-                    <button class="wizard-nav-btn active" data-target="step-1">
-                        <span class="md:hidden">Step 1</span><span class="hidden md:inline">Step 1: Log In</span>
-                    </button>
-                    <button class="wizard-nav-btn" data-target="step-2">
-                        <span class="md:hidden">Step 2</span><span class="hidden md:inline">Step 2: Choose
-                            Counter</span>
-                    </button>
-                    <button class="wizard-nav-btn" data-target="step-3">
-                        <span class="md:hidden">Step 3</span><span class="hidden md:inline">Step 3: Select Food</span>
-                    </button>
-                    <button class="wizard-nav-btn" data-target="step-4">
-                        <span class="md:hidden">Step 4</span><span class="hidden md:inline">Step 4: Check Out</span>
-                    </button>
-                    <button class="wizard-nav-btn" data-target="step-5">
-                        <span class="md:hidden">Step 5</span><span class="hidden md:inline">Step 5: Notifications</span>
-                    </button>
-                    <button class="wizard-nav-btn" data-target="step-6">
-                        <span class="md:hidden">Step 6</span><span class="hidden md:inline">Step 6: Pick Up Order</span>
-                    </button>
-                </nav>
+            <div class="stepper">
+                <ol class="card step-list" role="tablist" aria-label="Ordering steps">
+                    <li><button class="step-tab" role="tab" id="tab-1" aria-controls="step-1"><span
+                                class="dot">1</span><span class="label">Log in<small>Sign in with your work
+                                    email</small></span></button></li>
+                    <li><button class="step-tab" role="tab" id="tab-2" aria-controls="step-2"><span
+                                class="dot">2</span><span class="label">Choose a counter<small>Coffee or
+                                    Bar</small></span></button></li>
+                    <li><button class="step-tab" role="tab" id="tab-3" aria-controls="step-3"><span
+                                class="dot">3</span><span class="label">Select food &amp; drinks<small>Browse and add
+                                    to cart</small></span></button></li>
+                    <li><button class="step-tab" role="tab" id="tab-4" aria-controls="step-4"><span
+                                class="dot">4</span><span class="label">Check out<small>Pick a time and
+                                    pay</small></span></button></li>
+                    <li><button class="step-tab" role="tab" id="tab-5" aria-controls="step-5"><span
+                                class="dot">5</span><span class="label">Get notified<small>Track your order
+                                    status</small></span></button></li>
+                    <li><button class="step-tab" role="tab" id="tab-6" aria-controls="step-6"><span
+                                class="dot">6</span><span class="label">Pick up<small>Scan your QR
+                                    code</small></span></button></li>
+                </ol>
 
-                <div id="wizard-content" class="md:w-3/4">
-                    <div id="step-1" class="wizard-step">
-                        <h3 class="text-2xl font-semibold text-amber-900 mb-3">Step 1: Log In</h3>
-                        <p class="text-stone-700 mb-4">Sign in with your work email using Single Sign-On (SSO). Only
-                            whitelisted emails can access the app and make an order. Please inform HR is you are unable
-                            to login to app.</p>
-                        <p class="mb-4"><img src="img/page-01.jpg" alt="EAT" width="300" height="668"></p>
-                    </div>
-
-                    <div id="step-2" class="wizard-step hidden">
-                        <h3 class="text-2xl font-semibold text-amber-900 mb-3">Step 2: Choose Counter</h3>
-                        <p class="text-stone-700 mb-4">After logging in, you'll see your token balance and expiry.
-                            Select one of the two counters. Note that they have different opening hours.</p>
-                        <div class="grid sm:grid-cols-2 gap-4 mb-4">
-                            <div class="bg-stone-50 border rounded-lg p-4">
-                                <h4 class="font-bold text-lg">Coffee Counter</h4>
-                                <p class="text-sm">Monday-Friday: 9:00am – 4:00pm</p>
+                <div>
+                    <div class="card step-panel" id="step-1" role="tabpanel" aria-labelledby="tab-1">
+                        <div class="step-body">
+                            <div class="prose">
+                                <p class="counter">Step 1 of 6</p>
+                                <h3>Log in</h3>
+                                <p>Sign in with your work email using Single Sign-On (SSO) via Google, Apple or
+                                    Microsoft. Just choose your provider on the login screen.</p>
+                                <div class="callout"><svg aria-hidden="true">
+                                        <use href="#i-info" />
+                                    </svg><span>Only <strong>whitelisted emails</strong> can access the app and place
+                                        orders. If you can't log in, please contact HR.</span></div>
                             </div>
-                            <div class="bg-stone-50 border rounded-lg p-4">
-                                <h4 class="font-bold text-lg">Bar Counter</h4>
-                                <p class="text-sm">Monday-Friday: 5:00pm – 9:30pm</p>
+                            <div class="shots">
+                                <figure class="shot"><img src="img/page-01.jpg"
+                                        alt="EAT app login screen with single sign-on options" width="1008"
+                                        height="2244" loading="lazy"></figure>
                             </div>
                         </div>
-                        <p class="mb-4"><img src="img/page-02.jpg" alt="EAT" width="300" height="668"></p>
                     </div>
 
-                    <div id="step-3" class="wizard-step hidden">
-                        <h3 class="text-2xl font-semibold text-amber-900 mb-3">Step 3: Select Food & Drinks</h3>
-                        <p class="text-stone-700 mb-4">Use the sidebar to navigate categories (Coffee, Non-Coffee, Tea,
-                            etc.). Tap on an item to see details and add it to your cart. You will see the token cost
-                            for each item.</p>
-                        <p class="mb-4"><img src="img/page-03.jpg" alt="EAT" width="300" height="668"></p>
-                    </div>
-
-                    <div id="step-4" class="wizard-step hidden">
-                        <h3 class="text-2xl font-semibold text-amber-900 mb-3">Step 4: Check Out</h3>
-                        <p class="text-stone-700 mb-4">Once you're ready, go to your cart to check out. Here you can:
-                        </p>
-                        <ul class="list-disc list-inside space-y-2 mb-4">
-                            <li>View your <strong>Order Summary</strong> and make last-minute changes (edit quantity,
-                                delete items).</li>
-                            <li>Select a <strong>Pickup Time Slot</strong>. The time slots are color-coded to show how
-                                busy they are.
-                                <div class="flex space-x-2 justify-left mt-2">
-                                    <span
-                                        class="px-3 py-1 text-xs rounded-full bg-white text-green-800">&lt;20min</span>
-                                    <span
-                                        class="px-3 py-1 text-xs rounded-full bg-yellow-200 text-yellow-800">20-50min</span>
-                                    <span
-                                        class="px-3 py-1 text-xs rounded-full bg-red-300 text-red-800">&gt;50min</span>
-                                    <span class="px-3 py-1 text-xs rounded-full bg-red-600 text-white">Full</span>
+                    <div class="card step-panel" id="step-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+                        <div class="step-body">
+                            <div class="prose">
+                                <p class="counter">Step 2 of 6</p>
+                                <h3>Choose a counter</h3>
+                                <p>After logging in, the home screen shows your <strong>token balance</strong> and
+                                    how many days are left before it expires. Select one of the two counters. Each
+                                    has its own opening hours.</p>
+                                <div class="mini-hours">
+                                    <div><strong>Coffee Counter</strong><span>Mon – Fri, 8:30am – 4:30pm<br>Closed on public holidays</span></div>
+                                    <div><strong>Bar Counter</strong><span>Mon – Fri, 5:00pm – 9:30pm<br>Closed on public holidays</span></div>
                                 </div>
+                            </div>
+                            <div class="shots">
+                                <figure class="shot"><img src="img/page-02.jpg"
+                                        alt="Home screen showing token balance, expiry and the Coffee and Bar counters"
+                                        width="1008" height="2244" loading="lazy"></figure>
+                            </div>
+                        </div>
+                    </div>
 
-                            </li>
+                    <div class="card step-panel" id="step-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+                        <div class="step-body">
+                            <div class="prose">
+                                <p class="counter">Step 3 of 6</p>
+                                <h3>Select food &amp; drinks</h3>
+                                <p>Use the sidebar to move between categories such as Coffee, Non-Coffee and Tea.
+                                    Tap an item to see its details and add it to your cart.</p>
+                                <p>The token cost is shown next to every item.</p>
+                            </div>
+                            <div class="shots">
+                                <figure class="shot"><img src="img/page-03.jpg"
+                                        alt="Menu screen with category sidebar and token prices" width="1008"
+                                        height="2244" loading="lazy"></figure>
+                            </div>
+                        </div>
+                    </div>
 
-                            <li><strong>Place Order</strong>. Your order is then sent to the EAT system, and your tokens
-                                are deducted.</li>
+                    <div class="card step-panel" id="step-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+                        <div class="step-body">
+                            <div class="prose">
+                                <p class="counter">Step 4 of 6</p>
+                                <h3>Check out</h3>
+                                <p>When you're ready, open your cart to check out.</p>
+                                <ul class="checklist">
+                                    <li>Review your <strong>Order Summary</strong> and make last-minute changes: edit
+                                        quantities or remove items.</li>
+                                    <li>Select a <strong>Pickup Time Slot</strong>. Slots are colour-coded to show
+                                        whether they can still be booked:
+                                        <div class="legend">
+                                            <span class="pill"><i style="background:#fff;box-shadow:inset 0 0 0 1px #a8a29e"></i>Available</span>
+                                            <span class="pill"><i style="background:#dc2626"></i>Full</span>
+                                        </div>
+                                    </li>
+                                    <li>Tap <strong>Place Order</strong>. Your order is sent to the café and the tokens
+                                        are deducted from your balance.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card step-panel" id="step-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+                        <div class="step-body">
+                            <div class="prose">
+                                <p class="counter">Step 5 of 6</p>
+                                <h3>Get notified</h3>
+                                <p>You'll receive push notifications as your order progresses. You can also check
+                                    its status any time in the <strong>Order</strong> tab.</p>
+                                <ul class="checklist">
+                                    <li><strong>Preparing</strong>: café staff have accepted your order and are
+                                        preparing it.</li>
+                                    <li><strong>Modified</strong>: if an item is out of stock, it's removed from your
+                                        order and its tokens are refunded. The rest of the order goes ahead.</li>
+                                    <li><strong>Completed</strong>: your order is ready for pickup.</li>
+                                </ul>
+                            </div>
+                            <div class="shots">
+                                <figure class="shot wide"><img src="img/page-07.jpg"
+                                        alt="Push notification: Order Ready, your order is ready for pickup"
+                                        width="1008" height="512" loading="lazy"></figure>
+                                <figure class="shot"><img src="img/page-08.jpg"
+                                        alt="Order tab showing the current order status" width="656" height="1462"
+                                        loading="lazy"></figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card step-panel" id="step-6" role="tabpanel" aria-labelledby="tab-6" hidden>
+                        <div class="step-body">
+                            <div class="prose">
+                                <p class="counter">Step 6 of 6</p>
+                                <h3>Pick up your order</h3>
+                                <p>When your order shows <strong>Completed</strong>, head to the pickup point on the
+                                    <strong>32nd floor</strong>.</p>
+                                <ol class="numbered">
+                                    <li>Open the <strong>Order</strong> page in the app.</li>
+                                    <li>Find your current order and tap <strong>QR for Pickup</strong>.</li>
+                                    <li>Scan the QR code at the scanner on the counter.</li>
+                                    <li>Collect your order and enjoy!</li>
+                                </ol>
+                            </div>
+                            <div class="shots">
+                                <figure class="shot wide"><img src="img/page-09a.jpg"
+                                        alt="QR for Pickup button on a completed order" width="949" height="876"
+                                        loading="lazy"></figure>
+                                <figure class="shot"><img src="img/page-09.jpg" alt="Pickup QR code screen"
+                                        width="1008" height="2244" loading="lazy"></figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-footer">
+                        <button class="btn btn-ghost" id="step-prev" type="button"><svg aria-hidden="true">
+                                <use href="#i-arrow-l" />
+                            </svg>Previous</button>
+                        <div class="progress" aria-hidden="true"><span id="step-progress"></span></div>
+                        <button class="btn btn-primary" id="step-next" type="button">Next<svg aria-hidden="true">
+                                <use href="#i-arrow-r" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PRE-ORDER ================= -->
+        <section id="page-preorder" class="page" aria-labelledby="preorder-title" hidden>
+            <div class="page-head">
+                <span class="eyebrow">Pre-order</span>
+                <h1 class="page-title" id="preorder-title">Placing a pre-order</h1>
+                <p class="lead">Pre-orders are delivered to your floor during a set time window. Here's how to place
+                    one, and what each order status means.</p>
+            </div>
+
+            <ol class="timeline">
+                <li class="card tl-item">
+                    <div class="prose">
+                        <span class="tag">Before you start</span>
+                        <h3>Log in and find the pre-order terminals</h3>
+                        <p>Open the app and log in. The home screen lists two kinds of terminals:
+                            <strong>normal terminals</strong> and <strong>pre-order terminals</strong>.</p>
+                        <div class="callout"><svg aria-hidden="true">
+                                <use href="#i-info" />
+                            </svg><span>Pre-order terminals appear automatically while their ordering window is
+                                open, based on the opening and closing times set by the café.</span></div>
+                    </div>
+                    <div class="shots">
+                        <figure class="shot"><img src="img/preorder1.jpg"
+                                alt="Home screen listing normal and pre-order terminals" width="640" height="1387"
+                                loading="lazy"></figure>
+                    </div>
+                </li>
+                <li class="card tl-item">
+                    <div class="prose">
+                        <span class="tag">Step 1</span>
+                        <h3>Select a pre-order terminal</h3>
+                        <p>Tap a pre-order terminal on the home screen to open its menu.</p>
+                    </div>
+                    <div class="shots">
+                        <figure class="shot"><img src="img/preorder2.jpg" alt="Selecting a pre-order terminal"
+                                width="640" height="1387" loading="lazy"></figure>
+                    </div>
+                </li>
+                <li class="card tl-item no-shot">
+                    <div class="prose">
+                        <span class="tag">Step 2</span>
+                        <h3>Add items to your cart</h3>
+                        <p>Browse the menu and tap <strong>Add to Cart</strong> for each item you'd like. You can
+                            keep adding items before you check out.</p>
+                    </div>
+                </li>
+                <li class="card tl-item">
+                    <div class="prose">
+                        <span class="tag">Step 3</span>
+                        <h3>Check out with a delivery location</h3>
+                        <p>Open the cart to review your items and go to checkout.</p>
+                        <ul class="checklist">
+                            <li>Unlike normal orders, pre-orders need a <strong>delivery location</strong>. Select
+                                your floor number.</li>
+                            <li>Check the pre-order notice for your delivery date and time, and make sure you're
+                                available then.</li>
+                            <li>Tap <strong>Place Order</strong> to complete your pre-order.</li>
                         </ul>
-
-
-                        <p class="mb-4"><img src="img/page-06.jpg" alt="EAT" width="300" height="668"></p>
                     </div>
-
-                    <div id="step-5" class="wizard-step hidden">
-                        <h3 class="text-2xl font-semibold text-amber-900 mb-3">Step 5: Get Notified</h3>
-                        <p class="text-stone-700 mb-4">You will receive push notifications on your phone as your order
-                            progresses. You can also check the status in the "Order" tab of the app.</p>
-                        <ul class="list-disc list-inside space-y-3 mb-4">
-                            <li><strong>Preparing:</strong> Café staff have accepted your order and will start preparing
-                                it.</li>
-                            <li><strong>Modify Order:</strong> If an item is out of stock, it will be removed from your
-                                order. The rest will be processed, and tokens for the removed item will be refunded.
-                            </li>
-                            <li><strong>Completed:</strong> Your order is ready for pickup!</li>
-                        </ul>
-                        <p class="mb-4"><img src="img/page-07.jpg" alt="EAT" width="300" height="152"></p>
-                        <p class="mb-4"><img src="img/page-08.jpg" alt="EAT" width="300" height="668"></p>
+                    <div class="shots">
+                        <figure class="shot"><img src="img/preorder7.jpg"
+                                alt="Pre-order checkout with delivery floor selection and Place Order button"
+                                width="640" height="1387" loading="lazy"></figure>
                     </div>
-
-                    <div id="step-6" class="wizard-step hidden">
-                        <h3 class="text-2xl font-semibold text-amber-900 mb-3">Step 6: Pick Up Your Order</h3>
-                        <p class="text-stone-700 mb-4">When your order is ready ("Completed"), go to the pickup location
-                            on the 32nd floor. </p>
-                        <ol class="list-decimal list-inside space-y-2 mb-4">
-                            <li>Go to the "Order" page in your app.</li>
-                            <li>Find your current order and select <strong>"QR for Pickup"</strong>.</li>
-                            <li>Scan the QR code at the scanner at the counter.</li>
-                            <li>Pick up your order and enjoy!</li>
-                        </ol>
-                        <p class="mb-4"><img src="img/page-09a.jpg" alt="EAT" width="300" height="277"></p>
-                        <p class="mb-4"><img src="img/page-09.jpg" alt="EAT" width="300" height="668"></p>
+                </li>
+                <li class="card tl-item no-shot">
+                    <div class="prose">
+                        <span class="tag">Step 4</span>
+                        <h3>Review your order</h3>
+                        <p>After placing the order you'll land on the Order screen, where pre-orders are flagged
+                            with a <strong>Preorder</strong> label. While the ordering window is open you can place
+                            another order.</p>
+                        <div class="callout"><svg aria-hidden="true">
+                                <use href="#i-clock" />
+                            </svg><span>As with normal orders, you can only <strong>cancel</strong> a pre-order
+                                during the grace period after checkout. A countdown shows how long you have left.
+                                Once it ends, the pre-order can no longer be canceled.</span></div>
                     </div>
-                </div>
-            </div>
-        </section>
+                </li>
+            </ol>
 
-        <section id="page-faq" class="page-content hidden">
-            <h2 class="text-3xl font-bold text-amber-900 mb-6">Frequently Asked Questions & Rules</h2>
+            <div class="section">
+                <h2 class="section-title">Order status flow</h2>
+                <p class="section-intro">What each status on a pre-order means.</p>
 
-            <h3 class="text-2xl font-semibold text-amber-900 mb-4 border-b pb-2">FAQs</h3>
-            <div class="space-y-4 mb-8">
-                <details class="bg-white p-4 rounded-lg shadow-sm border">
-                    <summary class="font-semibold text-lg text-stone-800"> How do I log in for the first time?</summary>
-                    <p class="mt-3 text-stone-700">You can log in using your company email through Single Sign-On (SSO)
-                        with Google, Apple, or Microsoft. Just choose your provider on the login screen. If you are
-                        unable to login, please inform your HR.</p>
-                </details>
-                <details class="bg-white p-4 rounded-lg shadow-sm border">
-                    <summary class="font-semibold text-lg text-stone-800"> How do I know when my order is ready?
-                    </summary>
-                    <p class="mt-3 text-stone-700">You can track your order's progress in the "My Orders" section of the
-                        app. The status will update from "Sent" to "Preparing," and finally to "Ready for Pickup."
-                        You'll also receive a push notification for the "Preparing" and "Ready for Pickup" stages.</p>
-                </details>
-                <details class="bg-white p-4 rounded-lg shadow-sm border">
-                    <summary class="font-semibold text-lg text-stone-800"> What happen if my token expired?</summary>
-                    <p class="mt-3 text-stone-700">All Employee Appreciation Tokens are valid for a limited time. The
-                        expiration countdown is always visible on your app's home screen. Unused tokens will expire and
-                        be forfeited. However, your token will refresh each month.</p>
-                </details>
-                <details class="bg-white p-4 rounded-lg shadow-sm border">
-                    <summary class="font-semibold text-lg text-stone-800"> I want to cancel or modify order?</summary>
-                    <p class="mt-3 text-stone-700">You cannot modify your order, but you can <strong>cancel</strong>
-                        your order under the “Order” page <strong>if</strong> the café staff haven’t “accepted” your
-                        order yet. When the order has been accepted, you cannot make any changes.</p>
-                </details>
-                <details class="bg-white p-4 rounded-lg shadow-sm border">
-                    <summary class="font-semibold text-lg text-stone-800"> Can I topup token with cash?</summary>
-                    <p class="mt-3 text-stone-700">Currently we do not accept any topup cash transaction.</p>
-                </details>
-                <details class="bg-white p-4 rounded-lg shadow-sm border">
-                    <summary class="font-semibold text-lg text-stone-800"> I can’t find my order at the counter. What do
-                        I do?</summary>
-                    <p class="mt-3 text-stone-700">Please make sure your order status is “Ready for Pickup”. If you
-                        still can’t find your order, please inform café staff, they will check and will redo the order
-                        if needed.</p>
-                </details>
-                <details class="bg-white p-4 rounded-lg shadow-sm border">
-                    <summary class="font-semibold text-lg text-stone-800"> Can I order directly thru the café counter?
-                    </summary>
-                    <p class="mt-3 text-stone-700">We don’t accept direct order, please use your mobile app to order.
-                    </p>
-                </details>
-                <details class="bg-white p-4 rounded-lg shadow-sm border">
-                    <summary class="font-semibold text-lg text-stone-800"> Can I pickup the order on behalf of my
-                        colleague(s)?</summary>
-                    <p class="mt-3 text-stone-700">Yes you can. Take a screenshot of your colleague(s) Pickup QR code
-                        and scan the QR code before you pickup the items.</p>
-                </details>
-                <details class="bg-white p-4 rounded-lg shadow-sm border">
-                    <summary class="font-semibold text-lg text-stone-800"> I forgot to pickup order, can i have a
-                        refund?</summary>
-                    <p class="mt-3 text-stone-700">All accepted order are not refundable. Uncollected item will be
-                        discarded by end of the day.</p>
-                </details>
-            </div>
-
-            <h3 class="text-2xl font-semibold text-amber-900 mb-4 border-b pb-2">Rules & Regulations</h3>
-            <div class="space-y-4">
-                <details class="bg-white p-4 rounded-lg shadow-sm border">
-                    <summary class="font-semibold text-lg text-stone-800"> Personal Use</summary>
-                    <p class="mt-3 text-stone-700">Token if for your own usage, you cannot use the token to sell the
-                        item.</p>
-                </details>
-                <details class="bg-white p-4 rounded-lg shadow-sm border">
-                    <summary class="font-semibold text-lg text-stone-800"> Compliance & Misuse</summary>
-                    <p class="mt-3 text-stone-700">Management reserves the right to review order histories to ensure
-                        compliance with company policies (e.g., regarding the purchase of alcoholic beverages during
-                        work hours). Misuse of the program may result in suspension of access.</p>
-                </details>
-            </div>
-        </section>
-
-        <section id="page-preorder" class="page-content hidden">
-            <h2 class="text-3xl font-bold text-amber-900 mb-6">Mobile App – Pre-order User Flow</h2>
-
-            <div class="mb-8">
-                <h3 class="text-xl font-semibold text-amber-900 mb-2">Overview</h3>
-                <p class="text-stone-700">This guide explains how users can place Pre-orders using the Mobile App.</p>
-            </div>
-
-            <div class="space-y-8">
-                <div class="bg-amber-50 p-6 rounded-lg border border-amber-200">
-                    <h3 class="text-xl font-bold text-amber-900 mb-4">1. Logging In</h3>
-                    <ol class="list-decimal list-inside space-y-2 text-stone-700">
-                        <li>Open the Mobile App. Log in using your account credentials.</li>
-                        <li>After successful login, the system navigates to the Home Screen.</li>
-                    </ol>
-                </div>
-
-                <div class="bg-amber-50 p-6 rounded-lg border border-amber-200">
-                    <h3 class="text-xl font-bold text-amber-900 mb-4">2. Viewing Terminals</h3>
-                    <p class="text-stone-700 mb-2">On the Home Screen, users can see a list of terminals, which
-                        includes:</p>
-                    <ul class="list-disc list-inside space-y-1 text-stone-700 mb-4 ml-4">
-                        <li>Normal Terminals</li>
-                        <li>Pre-order Terminals</li>
-                    </ul>
-                    <div class="bg-white p-4 rounded border border-amber-100">
-                        <p class="font-semibold text-amber-800">Note:</p>
-                        <p class="text-sm text-stone-600">The system automatically generates the Pre-order terminal list
-                            based on the ordering window (opening and closing times) configured by the merchant on the
-                            web.</p>
+                <div class="status-flow">
+                    <div class="card status-card">
+                        <h3><span class="status-dot" style="background:#06b6d4"></span>Sent<span
+                                class="n">1</span></h3>
+                        <p>Your order was placed within the ordering window. You can cancel it until the grace-period
+                            countdown ends, and place more orders while the window is open.</p>
+                        <figure class="shot"><img src="img/preorder8.jpg"
+                                alt="Pre-order with status Order sent and a Cancel order button" width="640"
+                                height="1387" loading="lazy"></figure>
                     </div>
-                    <p class="mt-4"><img src="img/preorder1.jpg" alt="Pre-order Terminals" width="300"
-                            class="rounded-lg shadow-sm"></p>
-                </div>
-
-                <div class="bg-amber-50 p-6 rounded-lg border border-amber-200">
-                    <h3 class="text-xl font-bold text-amber-900 mb-4">3. How to Place a Pre-order</h3>
-
-                    <div class="space-y-6">
-                        <div>
-                            <h4 class="font-bold text-lg text-amber-800 mb-2">Step 1: Select a Pre-order Terminal</h4>
-                            <ol class="list-decimal list-inside space-y-2 text-stone-700">
-                                <li>Tap on a Pre-order Terminal from the Home Screen.</li>
-                                <li>The system navigates to the Menu Screen for that terminal.</li>
-                            </ol>
-                            <p class="mt-4"><img src="img/preorder2.jpg" alt="Select Terminal" width="300"
-                                    class="rounded-lg shadow-sm"></p>
-                        </div>
-
-                        <div>
-                            <h4 class="font-bold text-lg text-amber-800 mb-2">Step 2: Add Items to Cart</h4>
-                            <ol class="list-decimal list-inside space-y-2 text-stone-700">
-                                <li>Browse the menu and select the items you want to pre-order.</li>
-                                <li>Tap <strong>Add to Cart</strong> for each item.</li>
-                                <li>You can continue adding more items from the menu before proceeding to checkout.</li>
-                            </ol>
-                            
-                        </div>
-
-                        <div>
-                            <h4 class="font-bold text-lg text-amber-800 mb-2">Step 3: Proceed to Checkout</h4>
-                            <ol class="list-decimal list-inside space-y-2 text-stone-700">
-                                <li>Open the Cart to review all selected items.</li>
-                                <li>Tap on the Cart, The system then navigate to the Checkout screen.</li>
-                                
-                                <li>Unlike normal orders, Pre-orders require a delivery location.</li>
-                                <li>Fill in the required delivery information.</li>
-                                
-                                <li>Tap <strong>Place Order</strong> to complete the Pre-order.</li>
-                            </ol>
-							<p class="mt-2 ml-4"><img src="img/preorder7.jpg" alt="Sent Status" width="300"
-                                    class="rounded-lg shadow-sm"></p>
-                        </div>
-
-                        <div>
-                            <h4 class="font-bold text-lg text-amber-800 mb-2">Step 4: Review Order</h4>
-                            <ul class="list-disc list-inside space-y-2 text-stone-700">
-                                <li>After placing the order, the system navigates to the Order Screen.</li>
-                                <li>Here, users can review the order details again. Orders that belong to pre-order will
-                                    be flagged as ‘Pre-order’.</li>
-                                <li>Users can still cancel the order or place another order as long as the ordering
-                                    window is still open.</li>
-                            </ul>
-                           
-                        </div>
+                    <div class="card status-card">
+                        <h3><span class="status-dot" style="background:#f97316"></span>Preparing<span
+                                class="n">2</span></h3>
+                        <p>The ordering window has closed and the café is preparing your order. No new orders can be
+                            placed.</p>
+                        <figure class="shot"><img src="img/preorder9.jpg" alt="Pre-orders with status Preparing"
+                                width="640" height="1385" loading="lazy"></figure>
+                    </div>
+                    <div class="card status-card">
+                        <h3><span class="status-dot" style="background:#292524"></span>Completed<span
+                                class="n">3</span></h3>
+                        <p>Delivered. The status changes to Completed automatically after delivery and the
+                            clean-up hour.</p>
+                        <figure class="shot"><img src="img/preorder10.jpg"
+                                alt="Order history showing Completed and Rejected pre-orders" width="640"
+                                height="1385" loading="lazy"></figure>
                     </div>
                 </div>
 
-                <div class="bg-amber-50 p-6 rounded-lg border border-amber-200">
-                    <h3 class="text-xl font-bold text-amber-900 mb-4">Order Status Flow</h3>
-                    <div class="space-y-4">
-                        <div>
-                            <h4 class="font-bold text-amber-800">1. Sent</h4>
-                            <ul class="list-disc list-inside text-stone-700 ml-4">
-                                <li>The user has successfully placed an order within the ordering window.</li>
-                                <li>During this period, the user is allowed to cancel the order or place a new order.
-                                </li>
-                            </ul>
-							<p class="mt-2 ml-4"><img src="img/preorder8.jpg" alt="Preparing Status" width="300"
-                                    class="rounded-lg shadow-sm"></p>
-                            
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-amber-800">2. Preparing</h4>
-                            <ul class="list-disc list-inside text-stone-700 ml-4">
-                                <li>After the ordering window closes, the system automatically changes the order status
-                                    to Preparing.</li>
-                                <li>During this period, the user cannot place new orders or cancel existing orders.</li>
-                            </ul>
-							<p class="mt-2 ml-4"><img src="img/preorder9.jpg" alt="Completed Status" width="300"
-                                    class="rounded-lg shadow-sm"></p>
-                            
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-amber-800">3. Completed</h4>
-                            <ul class="list-disc list-inside text-stone-700 ml-4">
-                                <li>After the delivery is successfully completed and the clean-up hour passes, the
-                                    system automatically changes the order status to Completed.</li>
-                            </ul>
-                            
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-amber-800">4. Rejected</h4>
-                            <ul class="list-disc list-inside text-stone-700 ml-4">
-                                <li>When terminal staff reject the order, the system automatically updates the order
-                                    status to Rejected.</li>
-                            </ul>
-                            <p class="mt-2 ml-4"><img src="img/preorder10.jpg" alt="Rejected Status" width="300"
-                                    class="rounded-lg shadow-sm"></p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-amber-800">5. Canceled</h4>
-                            <ul class="list-disc list-inside text-stone-700 ml-4">
-                                <li>When the user cancels the order, the system automatically updates the order status
-                                    to Canceled.</li>
-                            </ul>
-                            
-                        </div>
+                <p class="sub-title">Other outcomes</p>
+                <div class="grid grid-2">
+                    <div class="card status-card">
+                        <h3><span class="status-dot" style="background:#f87171"></span>Rejected</h3>
+                        <p>The café staff rejected the order. It moves to your order history as Rejected.</p>
+                    </div>
+                    <div class="card status-card">
+                        <h3><span class="status-dot" style="background:#a8a29e"></span>Canceled</h3>
+                        <p>You canceled the order yourself before the grace-period countdown ended.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="page-feedback" class="page-content hidden">
-            <h2 class="text-3xl font-bold text-amber-900 mb-4 text-center sm:text-center">We would like to listen to
-                your Feedback</h2>
-            <p class="mb-4 text-center sm:text-center"><img src="img/New Eat Logo.png" alt="Eat" width="200"
-                    height="200" class="block mx-auto sm:inline sm:mx-0"></p>
-            <p class="text-lg text-stone-600 mb-10 text-center">Your feedback is very important to us.<br>Scan the QR
-                code or click on the Google Form to send your feedback to us. Thank you!</p>
-
-            <div class="md:flex md:justify-center md:items-start md:gap-20 mb-6">
-
-                <div class="flex flex-col items-center mb-10">
-                    <p class="mb-4">
-                        <img src="img/feedback-qr.png" alt="Gnt Eat Feedback" width="230" height="230">
-                    </p>
-                    <p>
-                        <a
-                            href="https://docs.google.com/forms/d/e/1FAIpQLSf-poeRNrwNuFtNzY_r_oJmuawkJU6InY4WGwBeUHBORw1Q1A/viewform?usp=dialog">
-                            <img src="img/googleform.jpg" alt="Gnt Eat" width="195" height="69">
-                        </a>
-                    </p>
-
-                </div>
-
+        <!-- ================= FAQ ================= -->
+        <section id="page-faq" class="page" aria-labelledby="faq-title" hidden>
+            <div class="page-head">
+                <span class="eyebrow">Help centre</span>
+                <h1 class="page-title" id="faq-title">FAQ &amp; rules</h1>
+                <p class="lead">Answers to common questions, plus the rules every EAT user agrees to.</p>
             </div>
 
+            <div class="faq-layout">
+                <div>
+                    <label class="search">
+                        <span class="sr-only">Search questions</span>
+                        <svg aria-hidden="true">
+                            <use href="#i-search" />
+                        </svg>
+                        <input type="search" id="faq-search" placeholder="Search questions…" autocomplete="off">
+                    </label>
+
+                    <div class="card faq-list" id="faq-list">
+                        <details class="faq-item">
+                            <summary>How do I log in for the first time?<span class="chev"><svg aria-hidden="true">
+                                        <use href="#i-chev" />
+                                    </svg></span></summary>
+                            <div class="answer">Log in with your company email through Single Sign-On (SSO) using
+                                Google, Apple or Microsoft. Just choose your provider on the login screen. If you
+                                can't log in, please contact HR.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>How do I know when my order is ready?<span class="chev"><svg aria-hidden="true">
+                                        <use href="#i-chev" />
+                                    </svg></span></summary>
+                            <div class="answer">Track your order in the Order tab of the app. Its status moves from
+                                "Sent" to "Preparing" and finally to "Ready for Pickup". You'll also get a push
+                                notification at the "Preparing" and "Ready for Pickup" stages.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>What happens when my tokens expire?<span class="chev"><svg aria-hidden="true">
+                                        <use href="#i-chev" />
+                                    </svg></span></summary>
+                            <div class="answer">Tokens are valid for a limited time, and the expiry countdown is
+                                always shown on the app's home screen. Unused tokens are forfeited when they expire,
+                                but your balance refreshes every month.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I cancel or change my order?<span class="chev"><svg aria-hidden="true">
+                                        <use href="#i-chev" />
+                                    </svg></span></summary>
+                            <div class="answer">You can't change an order, but you can <strong>cancel</strong> it
+                                from the Order page during a short grace period. After checkout, a countdown shows how
+                                long you have left to cancel. Once the countdown ends, the order can no longer be
+                                canceled. The same rule applies to pre-orders.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I top up tokens with cash?<span class="chev"><svg aria-hidden="true">
+                                        <use href="#i-chev" />
+                                    </svg></span></summary>
+                            <div class="answer">No. Cash top-ups aren't accepted at the moment.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>I can't find my order at the counter. What should I do?<span class="chev"><svg
+                                        aria-hidden="true">
+                                        <use href="#i-chev" />
+                                    </svg></span></summary>
+                            <div class="answer">First check that your order status is "Ready for Pickup". If you
+                                still can't find it, let the café staff know. They'll look into it and remake the
+                                order if needed.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I order directly at the café counter?<span class="chev"><svg
+                                        aria-hidden="true">
+                                        <use href="#i-chev" />
+                                    </svg></span></summary>
+                            <div class="answer">No. The café doesn't take direct orders, so please use the mobile
+                                app.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I pick up an order for a colleague?<span class="chev"><svg
+                                        aria-hidden="true">
+                                        <use href="#i-chev" />
+                                    </svg></span></summary>
+                            <div class="answer">Yes. Ask your colleague for a screenshot of their Pickup QR code and
+                                scan it at the counter before collecting the items.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>I forgot to pick up my order. Can I get a refund?<span class="chev"><svg
+                                        aria-hidden="true">
+                                        <use href="#i-chev" />
+                                    </svg></span></summary>
+                            <div class="answer">No. Accepted orders aren't refundable, and uncollected items are
+                                discarded at the end of the day.</div>
+                        </details>
+                        <p class="faq-empty" id="faq-empty" hidden>No questions match your search.</p>
+                    </div>
+                </div>
+
+                <aside class="card rules" aria-labelledby="rules-title">
+                    <h3 id="rules-title">Rules &amp; regulations</h3>
+                    <div class="rule">
+                        <div class="icon-badge"><svg aria-hidden="true">
+                                <use href="#i-user" />
+                            </svg></div>
+                        <div>
+                            <h4>Personal use</h4>
+                            <p>Tokens are for your own use. You may not use them to buy items for resale.</p>
+                        </div>
+                    </div>
+                    <div class="rule">
+                        <div class="icon-badge"><svg aria-hidden="true">
+                                <use href="#i-shield" />
+                            </svg></div>
+                        <div>
+                            <h4>Compliance &amp; misuse</h4>
+                            <p>Management may review order histories to ensure compliance with company policies,
+                                for example on buying alcoholic drinks during work hours. Misuse may lead to
+                                suspended access.</p>
+                        </div>
+                    </div>
+                    <div class="help-box">Can't log in? Please contact HR. For anything else,
+                        <a href="#feedback">send us feedback</a>.</div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ================= FEEDBACK ================= -->
+        <section id="page-feedback" class="page" aria-labelledby="feedback-title" hidden>
+            <div class="card feedback">
+                <div>
+                    <span class="eyebrow">Feedback</span>
+                    <h1 class="page-title" id="feedback-title">We'd love to hear from you</h1>
+                    <p class="lead">Your feedback helps us improve the app and the café. Scan the QR code or open the
+                        form to share your thoughts. Thank you!</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary"
+                            href="https://docs.google.com/forms/d/e/1FAIpQLSeFMtLCkQezu7UX8HK1ywMkzWDtb7Do4g1xK3UleZosWpznJQ/viewform?usp=dialog"
+                            target="_blank" rel="noopener">Open feedback form<svg aria-hidden="true">
+                                <use href="#i-external" />
+                            </svg></a>
+                    </div>
+                </div>
+                <div class="feedback-qr">
+                    <div class="qr-frame"><img src="img/feedback-qr.png" alt="QR code for the feedback form"
+                            width="200" height="200"></div>
+                    <p>Scan with your phone camera</p>
+                </div>
+            </div>
         </section>
 
     </main>
 
-    <footer class="text-center p-6 mt-8 text-stone-500 text-sm">
-        Green Needle Tech © 2025. All rights reserved.
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="android-chrome-192x192.png" alt="" width="36" height="36">
+                <div><strong>GNT EAT</strong><br>© <span id="year">2025</span> Green Needle Tech. All rights
+                    reserved.</div>
+            </div>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="#overview">Overview</a>
+                <a href="#how-to">How to Use</a>
+                <a href="#pre-order">Pre-order</a>
+                <a href="#faq">FAQ &amp; Rules</a>
+                <a href="#feedback">Feedback</a>
+            </nav>
+        </div>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const navLinks = document.querySelectorAll('#nav-links .nav-btn');
-            const pages = document.querySelectorAll('.page-content');
-
-            const wizardNavBtns = document.querySelectorAll('#wizard-nav .wizard-nav-btn');
-            const wizardSteps = document.querySelectorAll('#wizard-content .wizard-step');
-
-            // Map page IDs to URL hashes
-            const pageMap = {
-                'page-overview': '#overview',
-                'page-how-to': '#how-to',
-                'page-preorder': '#pre-order',
-                'page-faq': '#faq',
-                'page-feedback': '#feedback'
+        (function () {
+            // ---- Page routing (keeps the existing #overview, #how-to, #pre-order, #faq, #feedback links working)
+            var routes = {
+                '#overview': 'page-overview',
+                '#how-to': 'page-how-to',
+                '#pre-order': 'page-preorder',
+                '#faq': 'page-faq',
+                '#feedback': 'page-feedback'
             };
+            var pages = document.querySelectorAll('.page');
+            var navLinks = document.querySelectorAll('.nav-link');
+            var firstLoad = true;
 
-            // Reverse map for easy lookup
-            const hashToPageId = Object.fromEntries(Object.entries(pageMap).map(([k, v]) => [v, k]));
-
-            function showPage(targetId) {
-                pages.forEach(page => {
-                    page.classList.add('hidden');
+            function route() {
+                var id = routes[location.hash] || 'page-overview';
+                pages.forEach(function (p) { p.hidden = p.id !== id; });
+                navLinks.forEach(function (a) {
+                    if (a.dataset.page === id) a.setAttribute('aria-current', 'page');
+                    else a.removeAttribute('aria-current');
                 });
-                const targetPage = document.getElementById(targetId);
-                if (targetPage) {
-                    targetPage.classList.remove('hidden');
-                }
+                var active = document.querySelector('.nav-link[aria-current]');
+                if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest', inline: 'center' });
+                if (!firstLoad) window.scrollTo(0, 0);
+                firstLoad = false;
+            }
+            window.addEventListener('hashchange', route);
+            route();
 
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.dataset.target === targetId) {
-                        link.classList.add('active');
-                    }
+            // ---- How-to stepper
+            var tabs = Array.prototype.slice.call(document.querySelectorAll('.step-tab'));
+            var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+            var prev = document.getElementById('step-prev');
+            var next = document.getElementById('step-next');
+            var bar = document.getElementById('step-progress');
+            var current = 0;
+
+            function showStep(i, focus) {
+                current = Math.max(0, Math.min(tabs.length - 1, i));
+                tabs.forEach(function (t, n) {
+                    var on = n === current;
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                    t.tabIndex = on ? 0 : -1;
+                    t.classList.toggle('done', n < current);
+                    panels[n].hidden = !on;
                 });
+                prev.disabled = current === 0;
+                next.disabled = current === tabs.length - 1;
+                bar.style.width = ((current + 1) / tabs.length * 100) + '%';
+                revealTab();
+                if (focus) tabs[current].focus();
+            }
 
-                // Update URL hash without scrolling
-                const hash = pageMap[targetId];
-                if (hash && window.location.hash !== hash) {
-                    history.pushState(null, null, hash);
+            // On narrow screens the step list scrolls sideways: keep the active step visible
+            function revealTab() {
+                var list = tabs[0].closest('.step-list');
+                var li = tabs[current].parentNode;
+                if (list.scrollWidth > list.clientWidth) {
+                    list.scrollLeft = li.offsetLeft - list.offsetLeft - 8;
                 }
             }
 
-            function showStep(targetId) {
-                wizardSteps.forEach(step => {
-                    step.classList.add('hidden');
-                });
-                const targetStep = document.getElementById(targetId);
-                if (targetStep) {
-                    targetStep.classList.remove('hidden');
-                }
-
-                wizardNavBtns.forEach(btn => {
-                    btn.classList.remove('active');
-                    if (btn.dataset.target === targetId) {
-                        btn.classList.add('active');
-                    }
-                });
+            // After Prev/Next, bring the top of the new step into view if it's scrolled away
+            function toStepTop() {
+                var stepper = document.querySelector('.stepper');
+                var top = stepper.getBoundingClientRect().top;
+                if (top < 0) window.scrollTo(0, window.pageYOffset + top - 90);
             }
 
-            navLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    showPage(link.dataset.target);
+            tabs.forEach(function (t, n) {
+                t.addEventListener('click', function () { showStep(n); });
+                t.addEventListener('keydown', function (e) {
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); showStep(current + 1, true); }
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); showStep(current - 1, true); }
                 });
             });
+            prev.addEventListener('click', function () { showStep(current - 1); toStepTop(); });
+            next.addEventListener('click', function () { showStep(current + 1); toStepTop(); });
+            showStep(0);
+            window.addEventListener('hashchange', function () { if (location.hash === '#how-to') revealTab(); });
 
-            wizardNavBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    showStep(btn.dataset.target);
+            // ---- FAQ search
+            var search = document.getElementById('faq-search');
+            var items = document.querySelectorAll('#faq-list .faq-item');
+            var empty = document.getElementById('faq-empty');
+            search.addEventListener('input', function () {
+                var q = search.value.trim().toLowerCase();
+                var shown = 0;
+                items.forEach(function (d) {
+                    var match = !q || d.textContent.toLowerCase().indexOf(q) !== -1;
+                    d.hidden = !match;
+                    if (match) shown++;
+                    d.open = !!q && match && shown <= 3;
                 });
+                empty.hidden = shown !== 0;
             });
 
-            // Handle initial load based on hash
-            function handleHashChange() {
-                const hash = window.location.hash;
-                const pageId = hashToPageId[hash];
-                if (pageId) {
-                    showPage(pageId);
-                } else {
-                    showPage('page-overview');
-                }
-            }
-
-            // Listen for hash changes (e.g. back/forward button)
-            window.addEventListener('hashchange', handleHashChange);
-
-            // Initial check
-            handleHashChange();
-
-            showStep('step-1');
-        });
+            document.getElementById('year').textContent = new Date().getFullYear();
+        })();
     </script>
-
 </body>
 
 </html>
