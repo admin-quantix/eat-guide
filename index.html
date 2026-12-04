@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GNT EAT Program Guide</title>
+    <title>GNT EAT | Employee Appreciation Café Program</title>
     <meta name="description"
-        content="How to use GNT EAT, the Employee Appreciation Tokens app for ordering food and drinks from the on-site GnT café.">
-    <meta name="theme-color" content="#92400e">
-    <meta property="og:title" content="GNT EAT Program Guide">
+        content="GNT EAT is Green Needle Tech's corporate café program in Singapore. Order coffee, food, and evening drinks from the 32nd-floor GnT café using your monthly Employee Appreciation Tokens.">
+    <meta name="theme-color" content="#10231f">
+    <meta property="og:title" content="GNT EAT | Employee Appreciation Café Program">
     <meta property="og:description"
-        content="Download the app, place orders and pre-orders, and find answers to common questions.">
+        content="Download the GNT EAT app, check 32nd-floor café hours, place orders and floor pre-orders, and read program guidelines.">
     <meta property="og:image" content="android-chrome-512x512.png">
 
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -21,1494 +21,57 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-
-    <style>
-        /* ---- Palette: the site's original warm amber / cream / stone scheme ---- */
-        :root {
-            --brand: #92400e;
-            /* amber-800: header, buttons */
-            --brand-dark: #78350f;
-            /* amber-900: headings */
-            --brand-deep: #451a03;
-            /* amber-950: footer */
-            --brand-hover: #b45309;
-            /* amber-700 */
-            --page: #fff7ed;
-            /* orange-50: page background */
-            --sand: #fffbeb;
-            /* amber-50: soft panels */
-            --tan: #fef3c7;
-            /* amber-100 */
-            --sand-line: #fde68a;
-            /* amber-200 */
-            --surface: #ffffff;
-            --text: #292524;
-            /* stone-800 */
-            --muted: #57534e;
-            /* stone-600 */
-            --subtle: #78716c;
-            /* stone-500 */
-            --line: #e7e5e4;
-            /* stone-200 */
-            --line-strong: #d6d3d1;
-            /* stone-300 */
-
-            --radius-lg: 20px;
-            --radius: 14px;
-            --radius-sm: 10px;
-            --shadow-sm: 0 1px 2px rgba(69, 26, 3, .06);
-            --shadow: 0 1px 2px rgba(69, 26, 3, .05), 0 8px 24px -8px rgba(69, 26, 3, .14);
-            --shadow-lg: 0 2px 4px rgba(69, 26, 3, .06), 0 24px 48px -16px rgba(69, 26, 3, .25);
-            --container: 1120px;
-            --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-        }
-
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-        }
-
-        html {
-            -webkit-text-size-adjust: 100%;
-        }
-
-        body {
-            margin: 0;
-            font-family: var(--font-sans);
-            font-size: 16px;
-            line-height: 1.6;
-            color: var(--text);
-            background: var(--page);
-            -webkit-font-smoothing: antialiased;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        body>main {
-            flex: 1;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        a {
-            color: var(--brand);
-        }
-
-        h1,
-        h2,
-        h3,
-        h4 {
-            margin: 0;
-            line-height: 1.2;
-            color: var(--brand-dark);
-        }
-
-        p {
-            margin: 0;
-        }
-
-        ul,
-        ol {
-            margin: 0;
-            padding: 0;
-        }
-
-        :focus-visible {
-            outline: 3px solid var(--brand-hover);
-            outline-offset: 2px;
-            border-radius: 6px;
-        }
-
-        .container {
-            width: 100%;
-            max-width: var(--container);
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0 0 0 0);
-            white-space: nowrap;
-        }
-
-        .skip-link {
-            position: absolute;
-            left: 12px;
-            top: -48px;
-            z-index: 100;
-            background: var(--surface);
-            color: var(--brand-dark);
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-weight: 600;
-        }
-
-        .skip-link:focus {
-            top: 12px;
-        }
-
-        /* ---------------- Header ---------------- */
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: var(--brand);
-            color: #fff;
-            box-shadow: 0 1px 0 rgba(255, 255, 255, .06), 0 6px 20px -10px rgba(69, 26, 3, .6);
-        }
-
-        .header-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            min-height: 68px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #fff;
-            text-decoration: none;
-            flex-shrink: 0;
-        }
-
-        .brand img {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            box-shadow: 0 0 0 2px rgba(255, 255, 255, .25);
-        }
-
-        .brand-name {
-            font-family: var(--font-display);
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: .01em;
-            line-height: 1.1;
-        }
-
-        .brand-sub {
-            display: block;
-            font-family: var(--font-sans);
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--tan);
-            opacity: .85;
-            letter-spacing: .04em;
-            text-transform: uppercase;
-        }
-
-        .main-nav {
-            display: flex;
-            gap: 4px;
-        }
-
-        .nav-link {
-            color: var(--tan);
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 500;
-            padding: 8px 14px;
-            border-radius: 999px;
-            white-space: nowrap;
-            transition: background-color .15s, color .15s;
-        }
-
-        .nav-link:hover {
-            background: rgba(255, 255, 255, .12);
-            color: #fff;
-        }
-
-        .nav-link[aria-current="page"] {
-            background: #fff;
-            color: var(--brand-dark);
-            font-weight: 600;
-        }
-
-        /* ---------------- Page sections ---------------- */
-        main {
-            padding: 40px 0 72px;
-        }
-
-        .page[hidden] {
-            display: none;
-        }
-
-        .page {
-            animation: fade .25s ease-out;
-        }
-
-        @keyframes fade {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-
-            to {
-                opacity: 1;
-                transform: none;
-            }
-        }
-
-        .page-head {
-            max-width: 720px;
-            margin-bottom: 36px;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: var(--brand-hover);
-            margin-bottom: 10px;
-        }
-
-        .page-title {
-            font-family: var(--font-display);
-            font-size: clamp(30px, 4vw, 42px);
-            font-weight: 700;
-            letter-spacing: -.01em;
-        }
-
-        .lead {
-            font-size: 18px;
-            color: var(--muted);
-            margin-top: 14px;
-        }
-
-        .section {
-            margin-top: 56px;
-        }
-
-        .section-title {
-            font-family: var(--font-display);
-            font-size: 26px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .section-intro {
-            color: var(--muted);
-            margin-bottom: 24px;
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow);
-        }
-
-        .grid {
-            display: grid;
-            gap: 20px;
-        }
-
-        .grid-2 {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .grid-4 {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font: inherit;
-            font-size: 15px;
-            font-weight: 600;
-            padding: 12px 22px;
-            border-radius: 999px;
-            border: 1px solid transparent;
-            text-decoration: none;
-            cursor: pointer;
-            transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s;
-        }
-
-        .btn svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .btn-primary {
-            background: var(--brand);
-            color: #fff;
-            box-shadow: 0 6px 16px -6px rgba(146, 64, 14, .6);
-        }
-
-        .btn-primary:hover {
-            background: var(--brand-dark);
-        }
-
-        .btn-ghost {
-            background: var(--surface);
-            color: var(--brand-dark);
-            border-color: var(--line-strong);
-        }
-
-        .btn-ghost:hover {
-            border-color: var(--brand);
-            color: var(--brand);
-        }
-
-        .btn[disabled] {
-            opacity: .4;
-            cursor: not-allowed;
-            box-shadow: none;
-        }
-
-        .icon {
-            width: 22px;
-            height: 22px;
-            flex-shrink: 0;
-        }
-
-        .icon-badge {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            display: grid;
-            place-items: center;
-            background: var(--tan);
-            color: var(--brand);
-            margin-bottom: 16px;
-        }
-
-        /* ---------------- Overview ---------------- */
-        .hero {
-            display: grid;
-            grid-template-columns: 1.25fr 1fr;
-            align-items: center;
-            gap: 48px;
-            padding: 48px;
-            border-radius: 28px;
-            background:
-                radial-gradient(120% 120% at 100% 0%, var(--tan) 0%, rgba(254, 243, 199, 0) 55%),
-                var(--surface);
-            border: 1px solid var(--line);
-            box-shadow: var(--shadow);
-        }
-
-        .hero h1 {
-            font-family: var(--font-display);
-            font-size: clamp(34px, 5vw, 52px);
-            font-weight: 700;
-            letter-spacing: -.015em;
-        }
-
-        .hero .lead {
-            max-width: 560px;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 28px;
-        }
-
-        .hero-art {
-            display: flex;
-            justify-content: center;
-        }
-
-        .hero-art img {
-            width: min(320px, 100%);
-            border-radius: 50%;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .download {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 32px;
-            align-items: center;
-            padding: 32px;
-            margin-top: 24px;
-        }
-
-        .download-copy .note {
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-            margin-top: 16px;
-            padding: 12px 14px;
-            background: var(--sand);
-            border: 1px solid var(--sand-line);
-            border-radius: var(--radius-sm);
-            font-size: 14px;
-            color: var(--muted);
-        }
-
-        .download-copy .note svg {
-            color: var(--brand);
-            width: 18px;
-            height: 18px;
-            margin-top: 2px;
-        }
-
-        .stores {
-            display: flex;
-            gap: 20px;
-        }
-
-        .store {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            padding: 16px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: var(--surface);
-            text-decoration: none;
-            transition: border-color .15s, box-shadow .15s, transform .15s;
-        }
-
-        .store:hover {
-            border-color: var(--sand-line);
-            box-shadow: var(--shadow);
-            transform: translateY(-2px);
-        }
-
-        .store .qr {
-            width: 150px;
-            height: 150px;
-        }
-
-        .store .badge {
-            width: 150px;
-            height: auto;
-        }
-
-        .feature {
-            padding: 24px;
-        }
-
-        .feature h3 {
-            font-size: 17px;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: var(--text);
-        }
-
-        .feature p {
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        .step-num {
-            font-family: var(--font-display);
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--brand-hover);
-            letter-spacing: .06em;
-            margin-bottom: 6px;
-        }
-
-        .hours {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            padding: 22px 24px;
-        }
-
-        .hours .icon-badge {
-            margin: 0;
-        }
-
-        .hours h3 {
-            font-size: 17px;
-            font-weight: 600;
-            color: var(--text);
-        }
-
-        .hours p {
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        .hours .time {
-            margin-left: auto;
-            text-align: right;
-            font-weight: 600;
-            color: var(--brand-dark);
-            white-space: nowrap;
-        }
-
-        .hours .time small {
-            display: block;
-            font-weight: 500;
-            color: var(--subtle);
-            font-size: 13px;
-        }
-
-        /* ---------------- How to use (stepper) ---------------- */
-        .stepper {
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 28px;
-            align-items: start;
-        }
-
-        .step-list {
-            list-style: none;
-            padding: 10px;
-            position: sticky;
-            top: 92px;
-        }
-
-        .step-tab {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 12px 14px;
-            border: 0;
-            border-radius: 12px;
-            background: transparent;
-            font: inherit;
-            text-align: left;
-            color: var(--muted);
-            cursor: pointer;
-            transition: background-color .15s, color .15s;
-        }
-
-        .step-tab:hover {
-            background: var(--sand);
-            color: var(--text);
-        }
-
-        .step-tab .dot {
-            width: 32px;
-            height: 32px;
-            flex-shrink: 0;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            font-size: 14px;
-            font-weight: 700;
-            border: 2px solid var(--line-strong);
-            color: var(--subtle);
-            background: var(--surface);
-            transition: all .15s;
-        }
-
-        .step-tab .label {
-            font-weight: 600;
-            font-size: 15px;
-            line-height: 1.3;
-        }
-
-        .step-tab .label small {
-            display: block;
-            font-weight: 400;
-            font-size: 13px;
-            color: var(--subtle);
-        }
-
-        .step-tab[aria-selected="true"] {
-            background: var(--tan);
-            color: var(--brand-dark);
-        }
-
-        .step-tab[aria-selected="true"] .dot {
-            background: var(--brand);
-            border-color: var(--brand);
-            color: #fff;
-        }
-
-        .step-tab.done .dot {
-            border-color: var(--brand);
-            color: var(--brand);
-        }
-
-        .step-panel {
-            padding: 36px;
-        }
-
-        .step-panel[hidden] {
-            display: none;
-        }
-
-        .step-body {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 36px;
-            align-items: start;
-        }
-
-        .step-body h3 {
-            font-family: var(--font-display);
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .step-body .counter {
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: var(--brand-hover);
-            margin-bottom: 8px;
-        }
-
-        .prose {
-            color: var(--muted);
-        }
-
-        .prose p+p,
-        .prose p+ul,
-        .prose p+ol,
-        .prose ul+p,
-        .prose ol+p {
-            margin-top: 14px;
-        }
-
-        .prose strong {
-            color: var(--text);
-        }
-
-        .checklist {
-            list-style: none;
-            display: grid;
-            gap: 12px;
-            margin-top: 16px;
-        }
-
-        .checklist li {
-            position: relative;
-            padding-left: 34px;
-        }
-
-        .checklist li::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 2px;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: var(--tan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2392400e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat;
-        }
-
-        .numbered {
-            list-style: none;
-            counter-reset: n;
-            display: grid;
-            gap: 12px;
-            margin-top: 16px;
-        }
-
-        .numbered li {
-            counter-increment: n;
-            position: relative;
-            padding-left: 38px;
-        }
-
-        .numbered li::before {
-            content: counter(n);
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: var(--brand);
-            color: #fff;
-            font-size: 13px;
-            font-weight: 700;
-            display: grid;
-            place-items: center;
-        }
-
-        .mini-hours {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .mini-hours div {
-            padding: 14px 16px;
-            border-radius: var(--radius-sm);
-            background: var(--sand);
-            border: 1px solid var(--sand-line);
-        }
-
-        .mini-hours strong {
-            display: block;
-            color: var(--brand-dark);
-        }
-
-        .mini-hours span {
-            font-size: 14px;
-        }
-
-        .legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-            border: 1px solid var(--line);
-            background: var(--surface);
-            color: var(--text);
-        }
-
-        .pill i {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .callout {
-            display: flex;
-            gap: 12px;
-            margin-top: 20px;
-            padding: 14px 16px;
-            border-radius: var(--radius-sm);
-            background: var(--sand);
-            border: 1px solid var(--sand-line);
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        .callout svg {
-            width: 20px;
-            height: 20px;
-            color: var(--brand);
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .callout strong {
-            color: var(--brand-dark);
-        }
-
-        .shots {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            align-items: center;
-        }
-
-        .shot {
-            margin: 0;
-            width: 260px;
-            border-radius: 26px;
-            overflow: hidden;
-            background: var(--surface);
-            border: 6px solid #fff;
-            box-shadow: 0 0 0 1px var(--line), var(--shadow-lg);
-        }
-
-        .shot.wide {
-            border-radius: 16px;
-            border-width: 4px;
-        }
-
-        .step-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-top: 32px;
-            padding-top: 24px;
-            border-top: 1px solid var(--line);
-        }
-
-        .progress {
-            flex: 1;
-            max-width: 240px;
-            height: 6px;
-            border-radius: 999px;
-            background: var(--line);
-            overflow: hidden;
-        }
-
-        .progress span {
-            display: block;
-            height: 100%;
-            background: var(--brand);
-            border-radius: inherit;
-            transition: width .25s ease;
-        }
-
-        /* ---------------- Pre-order ---------------- */
-        .timeline {
-            list-style: none;
-            position: relative;
-            display: grid;
-            gap: 20px;
-        }
-
-        .tl-item {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 32px;
-            padding: 28px 32px;
-            align-items: start;
-        }
-
-        .tl-item h3 {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .tl-item .tag {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: var(--brand-hover);
-            margin-bottom: 6px;
-        }
-
-        .tl-item.no-shot {
-            grid-template-columns: 1fr;
-        }
-
-        .status-flow {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
-        }
-
-        .status-card {
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .status-card h3 {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .status-card .n {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--subtle);
-            letter-spacing: .06em;
-            margin-left: auto;
-        }
-
-        .status-card p {
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        .status-card .shot {
-            width: 100%;
-            max-width: 220px;
-            margin: 20px auto 0;
-            border-radius: 20px;
-        }
-
-        .status-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .sub-title {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--subtle);
-            letter-spacing: .06em;
-            text-transform: uppercase;
-            margin: 28px 0 14px;
-        }
-
-        /* ---------------- FAQ ---------------- */
-        .faq-layout {
-            display: grid;
-            grid-template-columns: 1fr 340px;
-            gap: 28px;
-            align-items: start;
-        }
-
-        .search {
-            position: relative;
-            margin-bottom: 16px;
-        }
-
-        .search svg {
-            position: absolute;
-            left: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 20px;
-            height: 20px;
-            color: var(--subtle);
-            pointer-events: none;
-        }
-
-        .search input {
-            width: 100%;
-            font: inherit;
-            font-size: 16px;
-            padding: 14px 16px 14px 46px;
-            border-radius: 999px;
-            border: 1px solid var(--line-strong);
-            background: var(--surface);
-            color: var(--text);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .search input:focus {
-            outline: none;
-            border-color: var(--brand);
-            box-shadow: 0 0 0 4px rgba(180, 83, 9, .15);
-        }
-
-        .faq-list {
-            overflow: hidden;
-        }
-
-        .faq-item {
-            border-bottom: 1px solid var(--line);
-        }
-
-        .faq-item:last-child {
-            border-bottom: 0;
-        }
-
-        .faq-item summary {
-            list-style: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 20px 24px;
-            font-weight: 600;
-            font-size: 16px;
-            color: var(--text);
-            transition: background-color .15s;
-        }
-
-        .faq-item summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .faq-item summary:hover {
-            background: var(--sand);
-        }
-
-        .faq-item summary .chev {
-            width: 30px;
-            height: 30px;
-            flex-shrink: 0;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            background: var(--tan);
-            color: var(--brand);
-            transition: transform .2s;
-        }
-
-        .faq-item summary .chev svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        .faq-item[open] summary .chev {
-            transform: rotate(180deg);
-        }
-
-        .faq-item .answer {
-            padding: 0 24px 22px;
-            color: var(--muted);
-            max-width: 680px;
-        }
-
-        .faq-empty {
-            padding: 28px 24px;
-            color: var(--subtle);
-            text-align: center;
-        }
-
-        .rules {
-            padding: 24px;
-            position: sticky;
-            top: 92px;
-        }
-
-        .rules h3 {
-            font-family: var(--font-display);
-            font-size: 22px;
-            margin-bottom: 16px;
-        }
-
-        .rule {
-            display: flex;
-            gap: 14px;
-            padding: 16px 0;
-            border-top: 1px solid var(--line);
-        }
-
-        .rule .icon-badge {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            margin: 0;
-        }
-
-        .rule .icon-badge svg {
-            width: 19px;
-            height: 19px;
-        }
-
-        .rule h4 {
-            font-size: 15px;
-            font-weight: 700;
-            margin-bottom: 4px;
-            color: var(--text);
-        }
-
-        .rule p {
-            font-size: 14px;
-            color: var(--muted);
-        }
-
-        .help-box {
-            margin-top: 8px;
-            padding: 16px;
-            border-radius: var(--radius-sm);
-            background: var(--sand);
-            border: 1px solid var(--sand-line);
-            font-size: 14px;
-            color: var(--muted);
-        }
-
-        .help-box a {
-            font-weight: 600;
-        }
-
-        /* ---------------- Feedback ---------------- */
-        .feedback {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 48px;
-            align-items: center;
-            padding: 48px;
-            background:
-                radial-gradient(120% 120% at 0% 100%, var(--tan) 0%, rgba(254, 243, 199, 0) 55%),
-                var(--surface);
-        }
-
-        .feedback .lead {
-            max-width: 520px;
-        }
-
-        .feedback-qr {
-            text-align: center;
-        }
-
-        .feedback-qr .qr-frame {
-            padding: 16px;
-            background: #fff;
-            border-radius: var(--radius);
-            border: 1px solid var(--line);
-            box-shadow: var(--shadow);
-        }
-
-        .feedback-qr img {
-            width: 200px;
-            height: 200px;
-        }
-
-        .feedback-qr p {
-            margin-top: 12px;
-            font-size: 14px;
-            color: var(--subtle);
-        }
-
-        /* ---------------- Footer ---------------- */
-        .site-footer {
-            background: var(--brand-deep);
-            color: rgba(254, 243, 199, .75);
-            padding: 40px 0;
-            font-size: 14px;
-        }
-
-        .footer-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            flex-wrap: wrap;
-        }
-
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .footer-brand img {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-        }
-
-        .footer-brand strong {
-            color: #fff;
-            font-family: var(--font-display);
-            font-size: 17px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: rgba(254, 243, 199, .85);
-            text-decoration: none;
-        }
-
-        .footer-links a:hover {
-            color: #fff;
-            text-decoration: underline;
-        }
-
-        .footer-legal {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(254, 243, 199, .15);
-            font-size: 13px;
-        }
-
-        .footer-legal a {
-            color: rgba(254, 243, 199, .75);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            text-decoration-color: rgba(254, 243, 199, .35);
-        }
-
-        .footer-legal a:hover {
-            color: #fff;
-            text-decoration-color: #fff;
-        }
-
-        @media (max-width: 760px) {
-            .footer-legal {
-                justify-content: center;
-            }
-        }
-
-        /* ---------------- Responsive ---------------- */
-        @media (max-width: 960px) {
-            .grid-4 {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .hero {
-                grid-template-columns: 1fr;
-                padding: 36px 28px;
-                gap: 28px;
-                text-align: center;
-            }
-
-            .hero-art {
-                order: -1;
-            }
-
-            .hero-art img {
-                width: 180px;
-            }
-
-            .hero .lead {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-actions {
-                justify-content: center;
-            }
-
-            .download {
-                grid-template-columns: 1fr;
-            }
-
-            .stores {
-                justify-content: center;
-            }
-
-            .stepper {
-                grid-template-columns: 1fr;
-            }
-
-            .step-list {
-                position: static;
-                display: flex;
-                gap: 6px;
-                overflow-x: auto;
-                padding: 8px;
-                scrollbar-width: none;
-            }
-
-            .step-list::-webkit-scrollbar {
-                display: none;
-            }
-
-            .step-list li {
-                flex-shrink: 0;
-            }
-
-            .step-tab {
-                padding: 8px 14px 8px 8px;
-            }
-
-            .step-tab .label small {
-                display: none;
-            }
-
-            .faq-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .rules {
-                position: static;
-            }
-
-            .status-flow {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 760px) {
-            .header-inner {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 6px;
-                padding-top: 10px;
-                padding-bottom: 8px;
-            }
-
-            .brand {
-                justify-content: center;
-            }
-
-            .main-nav {
-                overflow-x: auto;
-                scrollbar-width: none;
-                margin: 0 -20px;
-                padding: 0 20px 2px;
-            }
-
-            .main-nav::-webkit-scrollbar {
-                display: none;
-            }
-
-            .nav-link {
-                font-size: 14px;
-                padding: 7px 12px;
-            }
-
-            main {
-                padding-top: 28px;
-            }
-
-            .grid-2,
-            .grid-4,
-            .status-flow {
-                grid-template-columns: 1fr;
-            }
-
-            .stores {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .step-panel {
-                padding: 24px 20px;
-            }
-
-            .step-body,
-            .tl-item {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-
-            .tl-item {
-                padding: 24px 20px;
-            }
-
-            .shots {
-                align-items: center;
-            }
-
-            .shot {
-                width: min(260px, 100%);
-                margin: 0 auto;
-            }
-
-            .step-body h3 {
-                font-size: 24px;
-            }
-
-            .mini-hours {
-                grid-template-columns: 1fr;
-            }
-
-            .hours {
-                flex-wrap: wrap;
-            }
-
-            .hours .time {
-                margin-left: 62px;
-                text-align: left;
-            }
-
-            .feedback {
-                grid-template-columns: 1fr;
-                padding: 32px 24px;
-                text-align: center;
-                gap: 28px;
-            }
-
-            .feedback .lead {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .faq-item summary {
-                padding: 18px;
-            }
-
-            .faq-item .answer {
-                padding: 0 18px 20px;
-            }
-
-            .footer-inner {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .footer-links {
-                justify-content: center;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation: none !important;
-                transition: none !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Reusable icons -->
+    <!-- Reusable vector icons -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
-            <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9" />
-                <path d="M14.5 9.5c-.4-.9-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2.1-.6-2.5-1.5M12 6.5V8m0 8v1.5" />
+                <path
+                    d="M14.5 9.5c-.4-.9-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2.1-.6-2.5-1.5M12 6.5V8m0 8v1.5" />
             </symbol>
-            <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                 stroke-linecap="round" stroke-linejoin="round">
                 <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
                 <path d="M11 18.5h2" />
             </symbol>
-            <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z" />
                 <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" />
                 <path d="M8 3.5c0 1 1 1 1 2s-1 1-1 2M12 3.5c0 1 1 1 1 2s-1 1-1 2" />
             </symbol>
-            <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 20V10m6 10V4m6 16v-7m4 7H3" />
             </symbol>
-            <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 7v5l3 2" />
             </symbol>
-            <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9" />
                 <path d="m5.7 5.7 12.6 12.6" />
             </symbol>
-            <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="8" r="4" />
                 <path d="M4 21a8 8 0 0 1 16 0" />
             </symbol>
-            <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.3 7.5 9.5 4.3-1.2 7.5-5 7.5-9.5V6L12 3Z" />
                 <path d="m9 12 2 2 4-4" />
-            </symbol>
-            <symbol id="i-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V8Z" />
-                <path d="M16 9h1.5a2.5 2.5 0 0 1 0 5H16M3 21h16" />
-            </symbol>
-            <symbol id="i-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3Z" />
-                <path d="M12 15v6m-4 0h8M7.5 7h9" />
-            </symbol>
-            <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 11v5m0-8h.01" />
             </symbol>
             <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -1518,7 +81,7 @@
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M19 12H5m6-6-6 6 6 6" />
             </symbol>
-            <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="m6 9 6 6 6-6" />
             </symbol>
@@ -1531,622 +94,912 @@
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
             </symbol>
+            <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+            </symbol>
+            <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 6l12 12M18 6 6 18" />
+            </symbol>
         </defs>
     </svg>
 
-    <header class="site-header">
+    <header class="site-header" id="site-header">
         <div class="container header-inner">
-            <a class="brand" href="#overview" aria-label="GNT EAT Program Guide, home">
-                <img src="android-chrome-192x192.png" alt="" width="42" height="42">
-                <span class="brand-name">GNT EAT<span class="brand-sub">Program Guide</span></span>
+            <a class="brand" href="#overview" aria-label="GNT EAT home">
+                <img class="brand-mark" src="android-chrome-192x192.png" alt="" width="36" height="36">
+                <span class="brand-wordmark">GNT EAT</span>
             </a>
-            <nav class="main-nav" aria-label="Main">
-                <a class="nav-link" href="#overview" data-page="page-overview">Overview</a>
-                <a class="nav-link" href="#how-to" data-page="page-how-to">How to Use</a>
-                <a class="nav-link" href="#pre-order" data-page="page-preorder">Pre-order</a>
-                <a class="nav-link" href="#faq" data-page="page-faq">FAQ &amp; Rules</a>
-                <a class="nav-link" href="#feedback" data-page="page-feedback">Feedback</a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Primary">
+                <a class="nav-link" href="#overview">Overview</a>
+                <a class="nav-link" href="#how-to">How to use</a>
+                <a class="nav-link" href="#pre-order">Pre-order</a>
+                <a class="nav-link" href="#faq">FAQ &amp; rules</a>
+                <a class="nav-link" href="#feedback">Feedback</a>
             </nav>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+                aria-controls="main-nav" aria-label="Open navigation menu">
+                <svg aria-hidden="true">
+                    <use href="#i-menu" />
+                </svg>
+            </button>
         </div>
     </header>
 
-    <main id="main" class="container" tabindex="-1">
+    <main id="main" tabindex="-1">
 
-        <!-- ================= OVERVIEW ================= -->
-        <section id="page-overview" class="page" aria-labelledby="overview-title">
-            <div class="hero">
-                <div>
-                    <span class="eyebrow">Employee Appreciation Tokens</span>
-                    <h1 id="overview-title">Welcome to the EAT Program</h1>
-                    <p class="lead">EAT gives every staff member of the SG organisation a monthly allowance of
-                        tokens to redeem food and beverages from the on-site GnT café. Order in the app, pick a time,
-                        and collect when it's ready.</p>
-                    <div class="hero-actions">
-                        <a class="btn btn-primary" href="#how-to">Get started
-                            <svg aria-hidden="true">
+        <!-- ================= HERO (#overview) ================= -->
+        <section class="hero" id="overview" aria-labelledby="hero-title">
+            <div class="hero-media" aria-hidden="true">
+                <img src="img/hero-cafe.jpg" alt="" width="1376" height="768" fetchpriority="high">
+            </div>
+
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title" id="hero-title">Your 32nd-floor café, ready when you are.</h1>
+                    <p class="hero-copy">Monthly Employee Appreciation Tokens for staff in Singapore.
+                        Order coffee, fresh food, and evening drinks in the GNT EAT app.</p>
+                    <div class="hero-cta">
+                        <a class="btn btn-light" href="#download" id="hero-cta-btn">Get the app
+                            <svg class="arrow-r" aria-hidden="true">
                                 <use href="#i-arrow-r" />
-                            </svg></a>
-                        <a class="btn btn-ghost" href="#faq">Read the FAQ</a>
-                    </div>
-                </div>
-                <div class="hero-art">
-                    <img src="android-chrome-512x512.png" alt="GNT EAT logo" width="320" height="320">
-                </div>
-            </div>
-
-            <div class="card download">
-                <div class="download-copy">
-                    <h2 class="section-title">Download the app</h2>
-                    <p class="section-intro" style="margin-bottom:0">Scan a QR code with your phone's camera, or tap
-                        the store badge to install GNT EAT.</p>
-                    <p class="note"><svg aria-hidden="true">
-                            <use href="#i-info" />
-                        </svg><span>Only whitelisted company email addresses can sign in. If you can't log in,
-                            please contact HR.</span></p>
-                </div>
-                <div class="stores">
-                    <a class="store" href="https://play.google.com/store/apps/details?id=com.quantix.eat"
-                        target="_blank" rel="noopener">
-                        <img class="qr" src="img/qr-google.png" alt="QR code for GNT EAT on Google Play" width="150"
-                            height="150">
-                        <img class="badge" src="img/google-play.png" alt="Get it on Google Play" width="150"
-                            height="45">
-                    </a>
-                    <a class="store" href="https://apps.apple.com/us/app/gnt-eat/id6752589484" target="_blank"
-                        rel="noopener">
-                        <img class="qr" src="img/qr-apple.png" alt="QR code for GNT EAT on the App Store" width="150"
-                            height="150">
-                        <img class="badge" src="img/apple-store.png" alt="Download on the App Store" width="150"
-                            height="45">
-                    </a>
-                </div>
-            </div>
-
-            <div class="section">
-                <h2 class="section-title">How it works</h2>
-                <p class="section-intro">Four things to understand before your first order.</p>
-                <div class="grid grid-4">
-                    <div class="card feature">
-                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
-                                <use href="#i-coin" />
-                            </svg></div>
-                        <h3>Monthly tokens</h3>
-                        <p>You receive a free allowance of tokens every month.</p>
-                    </div>
-                    <div class="card feature">
-                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
-                                <use href="#i-phone" />
-                            </svg></div>
-                        <h3>Order in the app</h3>
-                        <p>All orders are placed through the GNT EAT mobile app.</p>
-                    </div>
-                    <div class="card feature">
-                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
-                                <use href="#i-cup" />
-                            </svg></div>
-                        <h3>Pay with tokens</h3>
-                        <p>Tokens are your payment for items from the GnT café.</p>
-                    </div>
-                    <div class="card feature">
-                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
-                                <use href="#i-chart" />
-                            </svg></div>
-                        <h3>All in one place</h3>
-                        <p>The app tracks your balance, orders and pickups.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section">
-                <h2 class="section-title">Opening hours</h2>
-                <p class="section-intro">The two counters open at different times.</p>
-                <div class="grid grid-2">
-                    <div class="card hours">
-                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
-                                <use href="#i-coffee" />
-                            </svg></div>
-                        <div>
-                            <h3>Coffee Counter</h3>
-                            <p>Coffee, tea and café items</p>
-                        </div>
-                        <div class="time">8:30am – 4:30pm<small>Monday – Friday</small><small>Closed on public holidays</small></div>
-                    </div>
-                    <div class="card hours">
-                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
-                                <use href="#i-glass" />
-                            </svg></div>
-                        <div>
-                            <h3>Bar Counter</h3>
-                            <p>Evening drinks and bar menu</p>
-                        </div>
-                        <div class="time">5:00pm – 9:30pm<small>Monday – Friday</small><small>Closed on public holidays</small></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section">
-                <h2 class="section-title">Key things to know</h2>
-                <p class="section-intro">The ground rules of the program.</p>
-                <div class="grid grid-4">
-                    <div class="card feature">
-                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
-                                <use href="#i-clock" />
-                            </svg></div>
-                        <h3>Tokens expire</h3>
-                        <p>Your balance is valid for a limited time and refreshes each month. Use it before it
-                            expires.</p>
-                    </div>
-                    <div class="card feature">
-                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
-                                <use href="#i-ban" />
-                            </svg></div>
-                        <h3>No cash top-ups</h3>
-                        <p>You can't add money or buy more tokens.</p>
-                    </div>
-                    <div class="card feature">
-                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
-                                <use href="#i-user" />
-                            </svg></div>
-                        <h3>Personal use only</h3>
-                        <p>Tokens are for your own use and can't be used to resell items.</p>
-                    </div>
-                    <div class="card feature">
-                        <div class="icon-badge"><svg class="icon" aria-hidden="true">
-                                <use href="#i-phone" />
-                            </svg></div>
-                        <h3>No counter orders</h3>
-                        <p>The café can't take orders directly. Every order goes through the app.</p>
+                            </svg>
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= HOW TO USE ================= -->
-        <section id="page-how-to" class="page" aria-labelledby="howto-title" hidden>
-            <div class="page-head">
-                <span class="eyebrow">Step-by-step</span>
-                <h1 class="page-title" id="howto-title">How to use the app</h1>
-                <p class="lead">From your first login to collecting your order, in six steps.</p>
-            </div>
+        <!-- ================= COUNTERS & PROGRAM ESSENTIALS ================= -->
+        <section class="band" id="counters" aria-labelledby="counters-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title" id="counters-title">Two counters from morning coffee to evening pours</h2>
+                    <p class="section-desc">Both counters operate on the 32nd floor exclusively for SG staff enrolled in
+                        the EAT program. Place your order in the app and collect when notified.</p>
+                </div>
 
-            <div class="stepper">
-                <ol class="card step-list" role="tablist" aria-label="Ordering steps">
-                    <li><button class="step-tab" role="tab" id="tab-1" aria-controls="step-1"><span
-                                class="dot">1</span><span class="label">Log in<small>Sign in with your work
-                                    email</small></span></button></li>
-                    <li><button class="step-tab" role="tab" id="tab-2" aria-controls="step-2"><span
-                                class="dot">2</span><span class="label">Choose a counter<small>Coffee or
-                                    Bar</small></span></button></li>
-                    <li><button class="step-tab" role="tab" id="tab-3" aria-controls="step-3"><span
-                                class="dot">3</span><span class="label">Select food &amp; drinks<small>Browse and add
-                                    to cart</small></span></button></li>
-                    <li><button class="step-tab" role="tab" id="tab-4" aria-controls="step-4"><span
-                                class="dot">4</span><span class="label">Check out<small>Pick a time and
-                                    pay</small></span></button></li>
-                    <li><button class="step-tab" role="tab" id="tab-5" aria-controls="step-5"><span
-                                class="dot">5</span><span class="label">Get notified<small>Track your order
-                                    status</small></span></button></li>
-                    <li><button class="step-tab" role="tab" id="tab-6" aria-controls="step-6"><span
-                                class="dot">6</span><span class="label">Pick up<small>Scan your QR
-                                    code</small></span></button></li>
-                </ol>
+                <div class="counters-grid reveal">
+                    <article class="counter-item">
+                        <figure class="counter-figure">
+                            <img src="img/counter-coffee.jpg"
+                                alt="Staff member checking the GNT EAT app at the marble Coffee Counter with fresh sandwiches and barista service"
+                                width="1264" height="848">
+                        </figure>
+                        <div class="counter-meta">
+                            <div class="counter-head">
+                                <h3 class="counter-name">Coffee Counter</h3>
+                                <span class="counter-hours">8:30am to 4:30pm</span>
+                            </div>
+                            <p class="counter-schedule-note">Monday to Friday. Closed on public holidays.</p>
+                            <p class="counter-desc">Specialty coffee, non-coffee drinks, tea, cold-pressed juice, eggs
+                                and bakery items, sandwiches, savoury pies, and wraps.</p>
+                        </div>
+                    </article>
 
-                <div>
-                    <div class="card step-panel" id="step-1" role="tabpanel" aria-labelledby="tab-1">
-                        <div class="step-body">
-                            <div class="prose">
-                                <p class="counter">Step 1 of 6</p>
-                                <h3>Log in</h3>
-                                <p>Sign in with your work email using Single Sign-On (SSO) via Google, Apple or
-                                    Microsoft. Just choose your provider on the login screen.</p>
-                                <div class="callout"><svg aria-hidden="true">
-                                        <use href="#i-info" />
-                                    </svg><span>Only <strong>whitelisted emails</strong> can access the app and place
-                                        orders. If you can't log in, please contact HR.</span></div>
+                    <article class="counter-item">
+                        <figure class="counter-figure">
+                            <img src="img/counter-bar.jpg"
+                                alt="GnT evening Bar Counter with brass barstools, backlit arched mirror, glassware, and curved lounge seating"
+                                width="1264" height="848">
+                        </figure>
+                        <div class="counter-meta">
+                            <div class="counter-head">
+                                <h3 class="counter-name">Bar Counter</h3>
+                                <span class="counter-hours">5:00pm to 9:30pm</span>
                             </div>
-                            <div class="shots">
-                                <figure class="shot"><img src="img/page-01.jpg"
-                                        alt="EAT app login screen with single sign-on options" width="1008"
-                                        height="2244" loading="lazy"></figure>
-                            </div>
+                            <p class="counter-schedule-note">Monday to Friday. Closed on public holidays.</p>
+                            <p class="counter-desc">Evening pours and the after-hours bar menu for colleagues winding
+                                down after the workday.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="pillars-wrap reveal">
+                    <div class="craft-intro">
+                        <div>
+                            <h2 class="pillars-subheading">How the EAT program works</h2>
+                            <p class="section-desc">Prepared to order by our 32nd-floor hospitality team. Every drink
+                                and freshly made meal is redeemed smoothly through your monthly token allowance.</p>
+                        </div>
+                        <figure class="craft-figure">
+                            <img src="img/cafe-craft.jpg"
+                                alt="GnT café team crafting fresh espresso and handmade food behind the 32nd-floor marble bar overlooking the harbour"
+                                width="1264" height="848">
+                        </figure>
+                    </div>
+                    <div class="pillars-grid">
+                        <div class="pillar">
+                            <svg class="pillar-icon" aria-hidden="true">
+                                <use href="#i-coin" />
+                            </svg>
+                            <h3>Monthly token allowance</h3>
+                            <p>Every eligible SG staff member receives a free monthly allowance of Employee Appreciation
+                                Tokens.</p>
+                        </div>
+                        <div class="pillar">
+                            <svg class="pillar-icon" aria-hidden="true">
+                                <use href="#i-phone" />
+                            </svg>
+                            <h3>App-first ordering</h3>
+                            <p>Browse live menus, pick a pickup time slot or floor delivery window, and submit orders
+                                through GNT EAT.</p>
+                        </div>
+                        <div class="pillar">
+                            <svg class="pillar-icon" aria-hidden="true">
+                                <use href="#i-cup" />
+                            </svg>
+                            <h3>Cashless token checkout</h3>
+                            <p>Redeem tokens directly at checkout with clear item pricing shown across both counters.</p>
+                        </div>
+                        <div class="pillar">
+                            <svg class="pillar-icon" aria-hidden="true">
+                                <use href="#i-chart" />
+                            </svg>
+                            <h3>Balance and order tracking</h3>
+                            <p>Check your token balance, expiry countdown, preparation alerts, and pickup QR codes in
+                                one place.</p>
                         </div>
                     </div>
+                </div>
 
-                    <div class="card step-panel" id="step-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-                        <div class="step-body">
-                            <div class="prose">
-                                <p class="counter">Step 2 of 6</p>
-                                <h3>Choose a counter</h3>
-                                <p>After logging in, the home screen shows your <strong>token balance</strong> and
-                                    how many days are left before it expires. Select one of the two counters. Each
-                                    has its own opening hours.</p>
-                                <div class="mini-hours">
-                                    <div><strong>Coffee Counter</strong><span>Mon – Fri, 8:30am – 4:30pm<br>Closed on public holidays</span></div>
-                                    <div><strong>Bar Counter</strong><span>Mon – Fri, 5:00pm – 9:30pm<br>Closed on public holidays</span></div>
+                <div class="pillars-wrap reveal">
+                    <h2 class="pillars-subheading">Program ground rules</h2>
+                    <div class="pillars-grid">
+                        <div class="pillar">
+                            <svg class="pillar-icon" aria-hidden="true">
+                                <use href="#i-clock" />
+                            </svg>
+                            <h3>Tokens expire monthly</h3>
+                            <p>Your balance is valid for a limited time and refreshes each month. Unused tokens expire
+                                at the end of the cycle.</p>
+                        </div>
+                        <div class="pillar">
+                            <svg class="pillar-icon" aria-hidden="true">
+                                <use href="#i-ban" />
+                            </svg>
+                            <h3>No cash top-ups</h3>
+                            <p>You cannot add money or buy additional tokens beyond your monthly company allowance.</p>
+                        </div>
+                        <div class="pillar">
+                            <svg class="pillar-icon" aria-hidden="true">
+                                <use href="#i-user" />
+                            </svg>
+                            <h3>Personal use only</h3>
+                            <p>Tokens are strictly for your own use and may not be used to purchase items for resale.
+                            </p>
+                        </div>
+                        <div class="pillar">
+                            <svg class="pillar-icon" aria-hidden="true">
+                                <use href="#i-phone" />
+                            </svg>
+                            <h3>No direct counter orders</h3>
+                            <p>The café does not accept walk-up orders at the counter. Every order goes through the app.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DOWNLOAD APP (#download) ================= -->
+        <section class="band band-forest" id="download" aria-labelledby="download-title">
+            <div class="container">
+                <div class="download-layout reveal">
+                    <div class="download-copy">
+                        <h2 class="section-title" id="download-title">Install GNT EAT on your phone</h2>
+                        <p class="section-desc">Scan a QR code with your phone camera or select your store badge to
+                            install the mobile app on Android or iOS.</p>
+                        <p class="whitelist-note"><strong>Whitelisted work email required.</strong> Only approved
+                            company email addresses can sign in and place orders. If you cannot log in, please contact
+                            HR.</p>
+                    </div>
+
+                    <div class="store-pair">
+                        <a class="store-tile" id="link-google-play"
+                            href="https://play.google.com/store/apps/details?id=com.quantix.eat" target="_blank"
+                            rel="noopener">
+                            <img class="store-qr" src="img/qr-google.png" alt="QR code for GNT EAT on Google Play"
+                                width="148" height="148">
+                            <img class="store-badge" src="img/google-play.png" alt="Get it on Google Play" width="148"
+                                height="45">
+                        </a>
+
+                        <a class="store-tile" id="link-app-store"
+                            href="https://apps.apple.com/us/app/gnt-eat/id6752589484" target="_blank" rel="noopener">
+                            <img class="store-qr" src="img/qr-apple.png" alt="QR code for GNT EAT on the App Store"
+                                width="148" height="148">
+                            <img class="store-badge" src="img/apple-store.png" alt="Download on the App Store"
+                                width="148" height="45">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HOW TO USE (#how-to) ================= -->
+        <section class="band" id="how-to" aria-labelledby="howto-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title" id="howto-title">Order in six quick steps</h2>
+                    <p class="section-desc">Follow the standard ordering flow from your first login to scanning your
+                        pickup QR code on the 32nd floor. Select any phone screen to enlarge.</p>
+                </div>
+
+                <div class="workbench reveal">
+                    <ol class="step-rail" id="how-to-tabs" role="tablist" aria-label="Ordering steps">
+                        <li>
+                            <button class="step-tab" role="tab" id="tab-step-1" aria-controls="panel-step-1"
+                                aria-selected="true" type="button">
+                                <span class="step-index">1</span>
+                                <span class="step-tab-text">
+                                    <span class="step-tab-title">Log in</span>
+                                    <span class="step-tab-sub">Sign in with your work email</span>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="step-tab" role="tab" id="tab-step-2" aria-controls="panel-step-2"
+                                aria-selected="false" type="button">
+                                <span class="step-index">2</span>
+                                <span class="step-tab-text">
+                                    <span class="step-tab-title">Choose a counter</span>
+                                    <span class="step-tab-sub">Coffee or Bar Counter</span>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="step-tab" role="tab" id="tab-step-3" aria-controls="panel-step-3"
+                                aria-selected="false" type="button">
+                                <span class="step-index">3</span>
+                                <span class="step-tab-text">
+                                    <span class="step-tab-title">Select food &amp; drinks</span>
+                                    <span class="step-tab-sub">Browse categories and add to cart</span>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="step-tab" role="tab" id="tab-step-4" aria-controls="panel-step-4"
+                                aria-selected="false" type="button">
+                                <span class="step-index">4</span>
+                                <span class="step-tab-text">
+                                    <span class="step-tab-title">Check out</span>
+                                    <span class="step-tab-sub">Pick a time slot and pay</span>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="step-tab" role="tab" id="tab-step-5" aria-controls="panel-step-5"
+                                aria-selected="false" type="button">
+                                <span class="step-index">5</span>
+                                <span class="step-tab-text">
+                                    <span class="step-tab-title">Get notified</span>
+                                    <span class="step-tab-sub">Track preparation updates</span>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="step-tab" role="tab" id="tab-step-6" aria-controls="panel-step-6"
+                                aria-selected="false" type="button">
+                                <span class="step-index">6</span>
+                                <span class="step-tab-text">
+                                    <span class="step-tab-title">Pick up your order</span>
+                                    <span class="step-tab-sub">Scan QR on the 32nd floor</span>
+                                </span>
+                            </button>
+                        </li>
+                    </ol>
+
+                    <div class="step-stage">
+                        <!-- Step 1 -->
+                        <div class="step-panel" id="panel-step-1" role="tabpanel" aria-labelledby="tab-step-1">
+                            <div class="step-panel-grid">
+                                <div class="step-prose">
+                                    <p class="step-meta-line">Step 1 of 6</p>
+                                    <h3 class="step-heading">Sign in with Single Sign-On</h3>
+                                    <p>Open GNT EAT and sign in with your work email using Single Sign-On (SSO) via
+                                        Google, Apple, or Microsoft. Choose your provider directly on the login screen.
+                                    </p>
+                                    <div class="inline-note">Only <strong>whitelisted emails</strong> can access the app
+                                        and place orders. If you cannot log in, please contact HR.</div>
+                                </div>
+                                <div class="device-col">
+                                    <figure class="device-frame" role="button" tabindex="0"
+                                        data-zoom-src="img/page-01.jpg"
+                                        data-zoom-caption="GNT EAT login screen with Google, Apple, and Microsoft Single Sign-On">
+                                        <img src="img/page-01.jpg"
+                                            alt="GNT EAT login screen with Google, Apple, and Microsoft Single Sign-On"
+                                            width="1008" height="2244">
+                                    </figure>
                                 </div>
                             </div>
-                            <div class="shots">
-                                <figure class="shot"><img src="img/page-02.jpg"
-                                        alt="Home screen showing token balance, expiry and the Coffee and Bar counters"
-                                        width="1008" height="2244" loading="lazy"></figure>
-                            </div>
                         </div>
-                    </div>
 
-                    <div class="card step-panel" id="step-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-                        <div class="step-body">
-                            <div class="prose">
-                                <p class="counter">Step 3 of 6</p>
-                                <h3>Select food &amp; drinks</h3>
-                                <p>Use the sidebar to move between categories such as Coffee, Non-Coffee and Tea.
-                                    Tap an item to see its details and add it to your cart.</p>
-                                <p>The token cost is shown next to every item.</p>
-                            </div>
-                            <div class="shots">
-                                <figure class="shot"><img src="img/page-03.jpg"
-                                        alt="Menu screen with category sidebar and token prices" width="1008"
-                                        height="2244" loading="lazy"></figure>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card step-panel" id="step-4" role="tabpanel" aria-labelledby="tab-4" hidden>
-                        <div class="step-body">
-                            <div class="prose">
-                                <p class="counter">Step 4 of 6</p>
-                                <h3>Check out</h3>
-                                <p>When you're ready, open your cart to check out.</p>
-                                <ul class="checklist">
-                                    <li>Review your <strong>Order Summary</strong> and make last-minute changes: edit
-                                        quantities or remove items.</li>
-                                    <li>Select a <strong>Pickup Time Slot</strong>. Slots are colour-coded to show
-                                        whether they can still be booked:
-                                        <div class="legend">
-                                            <span class="pill"><i style="background:#fff;box-shadow:inset 0 0 0 1px #a8a29e"></i>Available</span>
-                                            <span class="pill"><i style="background:#dc2626"></i>Full</span>
+                        <!-- Step 2 -->
+                        <div class="step-panel" id="panel-step-2" role="tabpanel" aria-labelledby="tab-step-2" hidden>
+                            <div class="step-panel-grid">
+                                <div class="step-prose">
+                                    <p class="step-meta-line">Step 2 of 6</p>
+                                    <h3 class="step-heading">Choose an open counter</h3>
+                                    <p>Once signed in, the home screen displays your current <strong>token
+                                            balance</strong> and how many days remain before it expires. Select either
+                                        the Coffee Counter or Bar Counter during its operating hours.</p>
+                                    <div class="hours-inline">
+                                        <div>
+                                            <strong>Coffee Counter</strong>
+                                            <span>Mon to Fri, 8:30am to 4:30pm</span>
+                                            <span>Closed on public holidays</span>
                                         </div>
-                                    </li>
-                                    <li>Tap <strong>Place Order</strong>. Your order is sent to the café and the tokens
-                                        are deducted from your balance.</li>
-                                </ul>
+                                        <div>
+                                            <strong>Bar Counter</strong>
+                                            <span>Mon to Fri, 5:00pm to 9:30pm</span>
+                                            <span>Closed on public holidays</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="device-col">
+                                    <figure class="device-frame" role="button" tabindex="0"
+                                        data-zoom-src="img/page-02.jpg"
+                                        data-zoom-caption="Home screen showing token balance, expiry countdown, and Coffee and Bar counters">
+                                        <img src="img/page-02.jpg"
+                                            alt="Home screen showing token balance, expiry countdown, and Coffee and Bar counters"
+                                            width="1008" height="2244">
+                                    </figure>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="card step-panel" id="step-5" role="tabpanel" aria-labelledby="tab-5" hidden>
-                        <div class="step-body">
-                            <div class="prose">
-                                <p class="counter">Step 5 of 6</p>
-                                <h3>Get notified</h3>
-                                <p>You'll receive push notifications as your order progresses. You can also check
-                                    its status any time in the <strong>Order</strong> tab.</p>
-                                <ul class="checklist">
-                                    <li><strong>Preparing</strong>: café staff have accepted your order and are
-                                        preparing it.</li>
-                                    <li><strong>Modified</strong>: if an item is out of stock, it's removed from your
-                                        order and its tokens are refunded. The rest of the order goes ahead.</li>
-                                    <li><strong>Completed</strong>: your order is ready for pickup.</li>
-                                </ul>
-                            </div>
-                            <div class="shots">
-                                <figure class="shot wide"><img src="img/page-07.jpg"
-                                        alt="Push notification: Order Ready, your order is ready for pickup"
-                                        width="1008" height="512" loading="lazy"></figure>
-                                <figure class="shot"><img src="img/page-08.jpg"
-                                        alt="Order tab showing the current order status" width="656" height="1462"
-                                        loading="lazy"></figure>
+                        <!-- Step 3 -->
+                        <div class="step-panel" id="panel-step-3" role="tabpanel" aria-labelledby="tab-step-3" hidden>
+                            <div class="step-panel-grid">
+                                <div class="step-prose">
+                                    <p class="step-meta-line">Step 3 of 6</p>
+                                    <h3 class="step-heading">Browse the menu and add items</h3>
+                                    <p>Use the left category rail to move between Coffee, Non-Coffee, Tea, Cold Pressed
+                                        Juice, Eggs &amp; Bakery, Sandwiches, Savoury Pies, and Wraps.</p>
+                                    <p>Tap any item to customize temperature or add-ons and add it to your cart. The
+                                        token cost is listed beside every item.</p>
+                                </div>
+                                <div class="device-col">
+                                    <figure class="device-frame" role="button" tabindex="0"
+                                        data-zoom-src="img/page-03.jpg"
+                                        data-zoom-caption="Menu screen with category sidebar and item token pricing">
+                                        <img src="img/page-03.jpg"
+                                            alt="Menu screen with category sidebar and item token pricing" width="1008"
+                                            height="2244">
+                                    </figure>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="card step-panel" id="step-6" role="tabpanel" aria-labelledby="tab-6" hidden>
-                        <div class="step-body">
-                            <div class="prose">
-                                <p class="counter">Step 6 of 6</p>
-                                <h3>Pick up your order</h3>
-                                <p>When your order shows <strong>Completed</strong>, head to the pickup point on the
-                                    <strong>32nd floor</strong>.</p>
-                                <ol class="numbered">
-                                    <li>Open the <strong>Order</strong> page in the app.</li>
-                                    <li>Find your current order and tap <strong>QR for Pickup</strong>.</li>
-                                    <li>Scan the QR code at the scanner on the counter.</li>
-                                    <li>Collect your order and enjoy!</li>
-                                </ol>
-                            </div>
-                            <div class="shots">
-                                <figure class="shot wide"><img src="img/page-09a.jpg"
-                                        alt="QR for Pickup button on a completed order" width="949" height="876"
-                                        loading="lazy"></figure>
-                                <figure class="shot"><img src="img/page-09.jpg" alt="Pickup QR code screen"
-                                        width="1008" height="2244" loading="lazy"></figure>
+                        <!-- Step 4 -->
+                        <div class="step-panel" id="panel-step-4" role="tabpanel" aria-labelledby="tab-step-4" hidden>
+                            <div class="step-panel-grid">
+                                <div class="step-prose">
+                                    <p class="step-meta-line">Step 4 of 6</p>
+                                    <h3 class="step-heading">Pick a pickup slot and check out</h3>
+                                    <p>Open your cart when ready to finalize your order.</p>
+                                    <ul class="step-list-items">
+                                        <li>Review your <strong>Order Summary</strong> to edit quantities or remove
+                                            items before submitting.</li>
+                                        <li>Choose a <strong>Pickup Time Slot</strong>. Slots are color-coded to show
+                                            booking availability:
+                                            <div class="slot-legend">
+                                                <span class="slot-key"><span class="slot-dot slot-dot-open"
+                                                        aria-hidden="true"></span>Available</span>
+                                                <span class="slot-key"><span class="slot-dot slot-dot-full"
+                                                        aria-hidden="true"></span>Full</span>
+                                            </div>
+                                        </li>
+                                        <li>Tap <strong>Place Order</strong> to send your order to the café and deduct
+                                            tokens from your balance.</li>
+                                    </ul>
+                                </div>
+                                <div class="device-col">
+                                    <div class="checkout-mock" aria-label="Illustration of checkout pickup slot availability">
+                                        <div class="checkout-mock-title">Checkout summary</div>
+                                        <div class="checkout-mock-row">
+                                            <span>1x Latte (Hot)</span>
+                                            <strong>550 Token</strong>
+                                        </div>
+                                        <div class="checkout-mock-row">
+                                            <span>Pickup time slot</span>
+                                            <strong>Select one</strong>
+                                        </div>
+                                        <div class="checkout-mock-slots">
+                                            <span class="mock-slot mock-slot-full">10:00am</span>
+                                            <span class="mock-slot mock-slot-selected">11:00am</span>
+                                            <span class="mock-slot">12:00pm</span>
+                                            <span class="mock-slot">1:00pm</span>
+                                        </div>
+                                        <span class="mock-cta">Place Order</span>
+                                    </div>
+                                    <p class="device-caption">White slots are available; red slots are full.</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="step-footer">
-                        <button class="btn btn-ghost" id="step-prev" type="button"><svg aria-hidden="true">
-                                <use href="#i-arrow-l" />
-                            </svg>Previous</button>
-                        <div class="progress" aria-hidden="true"><span id="step-progress"></span></div>
-                        <button class="btn btn-primary" id="step-next" type="button">Next<svg aria-hidden="true">
-                                <use href="#i-arrow-r" />
-                            </svg></button>
+                        <!-- Step 5 -->
+                        <div class="step-panel" id="panel-step-5" role="tabpanel" aria-labelledby="tab-step-5" hidden>
+                            <div class="step-panel-grid">
+                                <div class="step-prose">
+                                    <p class="step-meta-line">Step 5 of 6</p>
+                                    <h3 class="step-heading">Follow live order alerts</h3>
+                                    <p>Push notifications keep you updated as your order moves through the kitchen. You
+                                        can also check progress at any time in the <strong>Order</strong> tab.</p>
+                                    <ul class="step-list-items">
+                                        <li><strong>Preparing</strong>: café staff have accepted your order and started
+                                            preparing it.</li>
+                                        <li><strong>Modified</strong>: if an item is out of stock, it is removed and its
+                                            tokens are refunded while the rest of your order continues.</li>
+                                        <li><strong>Completed</strong>: your order is ready for pickup.</li>
+                                    </ul>
+                                </div>
+                                <div class="device-col">
+                                    <div class="segmented" role="group" aria-label="Step 5 screen preview"
+                                        data-screen-switcher="step5-frame">
+                                        <button type="button" aria-pressed="true" data-src="img/page-08.jpg"
+                                            data-alt="Order tab showing current order status" data-wide="false">Order
+                                            tab</button>
+                                        <button type="button" aria-pressed="false" data-src="img/page-07.jpg"
+                                            data-alt="Push notification alerting that your order is ready for pickup"
+                                            data-wide="true">Push alert</button>
+                                    </div>
+                                    <figure class="device-frame" id="step5-frame" role="button" tabindex="0"
+                                        data-zoom-src="img/page-08.jpg"
+                                        data-zoom-caption="Order tab showing current order status">
+                                        <img src="img/page-08.jpg" alt="Order tab showing current order status"
+                                            width="656" height="1462">
+                                    </figure>
+                                    <p class="device-caption" id="step5-frame-caption">Order tab showing current order
+                                        status</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 6 -->
+                        <div class="step-panel" id="panel-step-6" role="tabpanel" aria-labelledby="tab-step-6" hidden>
+                            <div class="step-panel-grid">
+                                <div class="step-prose">
+                                    <p class="step-meta-line">Step 6 of 6</p>
+                                    <h3 class="step-heading">Scan and collect on the 32nd floor</h3>
+                                    <p>When your order shows <strong>Completed</strong>, head to the pickup point on the
+                                        <strong>32nd floor</strong>.</p>
+                                    <ol class="step-ordered-items">
+                                        <li>Open the <strong>Order</strong> page in the app.</li>
+                                        <li>Locate your completed order and tap <strong>QR for Pickup</strong>.</li>
+                                        <li>Scan your QR code at the counter scanner.</li>
+                                        <li>Collect your food and drinks and enjoy.</li>
+                                    </ol>
+                                </div>
+                                <div class="device-col">
+                                    <div class="segmented" role="group" aria-label="Step 6 screen preview"
+                                        data-screen-switcher="step6-frame">
+                                        <button type="button" aria-pressed="true" data-src="img/page-09.jpg"
+                                            data-alt="Pickup QR code screen ready to scan at the counter"
+                                            data-wide="false">QR code</button>
+                                        <button type="button" aria-pressed="false" data-src="img/page-09a.jpg"
+                                            data-alt="QR for Pickup button on a completed order"
+                                            data-wide="true">Pickup button</button>
+                                    </div>
+                                    <figure class="device-frame" id="step6-frame" role="button" tabindex="0"
+                                        data-zoom-src="img/page-09.jpg"
+                                        data-zoom-caption="Pickup QR code screen ready to scan at the counter">
+                                        <img src="img/page-09.jpg"
+                                            alt="Pickup QR code screen ready to scan at the counter" width="1008"
+                                            height="2244">
+                                    </figure>
+                                    <p class="device-caption" id="step6-frame-caption">Pickup QR code screen ready to
+                                        scan at the counter</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step-controls">
+                            <button class="btn btn-subtle" id="step-prev" type="button">
+                                <svg class="arrow-l" aria-hidden="true">
+                                    <use href="#i-arrow-l" />
+                                </svg>Previous
+                            </button>
+                            <div class="progress-track" aria-hidden="true">
+                                <span class="progress-fill" id="step-progress"></span>
+                            </div>
+                            <button class="btn btn-primary btn-step-next" id="step-next" type="button">Next
+                                <svg class="arrow-r" aria-hidden="true">
+                                    <use href="#i-arrow-r" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= PRE-ORDER ================= -->
-        <section id="page-preorder" class="page" aria-labelledby="preorder-title" hidden>
-            <div class="page-head">
-                <span class="eyebrow">Pre-order</span>
-                <h1 class="page-title" id="preorder-title">Placing a pre-order</h1>
-                <p class="lead">Pre-orders are delivered to your floor during a set time window. Here's how to place
-                    one, and what each order status means.</p>
-            </div>
+        <!-- ================= PRE-ORDER (#pre-order) ================= -->
+        <section class="band band-stone" id="pre-order" aria-labelledby="preorder-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title" id="preorder-title">Pre-order for direct floor delivery</h2>
+                    <p class="section-desc">Pre-orders are delivered straight to your office floor during a scheduled
+                        delivery window. Follow the five steps below and review what each order status means.</p>
+                </div>
 
-            <ol class="timeline">
-                <li class="card tl-item">
-                    <div class="prose">
-                        <span class="tag">Before you start</span>
-                        <h3>Log in and find the pre-order terminals</h3>
-                        <p>Open the app and log in. The home screen lists two kinds of terminals:
-                            <strong>normal terminals</strong> and <strong>pre-order terminals</strong>.</p>
-                        <div class="callout"><svg aria-hidden="true">
-                                <use href="#i-info" />
-                            </svg><span>Pre-order terminals appear automatically while their ordering window is
-                                open, based on the opening and closing times set by the café.</span></div>
+                <div class="preorder-workbench reveal">
+                    <div class="preorder-tabs" id="preorder-tabs" role="tablist" aria-label="Pre-order steps">
+                        <button class="preorder-tab" role="tab" id="pre-tab-0" aria-controls="pre-panel-0"
+                            aria-selected="true" type="button">
+                            <span class="preorder-tab-step">Start</span>
+                            <span class="preorder-tab-label">Find pre-order terminals</span>
+                        </button>
+                        <button class="preorder-tab" role="tab" id="pre-tab-1" aria-controls="pre-panel-1"
+                            aria-selected="false" type="button">
+                            <span class="preorder-tab-step">Step 1</span>
+                            <span class="preorder-tab-label">Select a terminal</span>
+                        </button>
+                        <button class="preorder-tab" role="tab" id="pre-tab-2" aria-controls="pre-panel-2"
+                            aria-selected="false" type="button">
+                            <span class="preorder-tab-step">Step 2</span>
+                            <span class="preorder-tab-label">Add items to cart</span>
+                        </button>
+                        <button class="preorder-tab" role="tab" id="pre-tab-3" aria-controls="pre-panel-3"
+                            aria-selected="false" type="button">
+                            <span class="preorder-tab-step">Step 3</span>
+                            <span class="preorder-tab-label">Set floor &amp; check out</span>
+                        </button>
+                        <button class="preorder-tab" role="tab" id="pre-tab-4" aria-controls="pre-panel-4"
+                            aria-selected="false" type="button">
+                            <span class="preorder-tab-step">Step 4</span>
+                            <span class="preorder-tab-label">Review &amp; grace period</span>
+                        </button>
                     </div>
-                    <div class="shots">
-                        <figure class="shot"><img src="img/preorder1.jpg"
-                                alt="Home screen listing normal and pre-order terminals" width="640" height="1387"
-                                loading="lazy"></figure>
-                    </div>
-                </li>
-                <li class="card tl-item">
-                    <div class="prose">
-                        <span class="tag">Step 1</span>
-                        <h3>Select a pre-order terminal</h3>
-                        <p>Tap a pre-order terminal on the home screen to open its menu.</p>
-                    </div>
-                    <div class="shots">
-                        <figure class="shot"><img src="img/preorder2.jpg" alt="Selecting a pre-order terminal"
-                                width="640" height="1387" loading="lazy"></figure>
-                    </div>
-                </li>
-                <li class="card tl-item no-shot">
-                    <div class="prose">
-                        <span class="tag">Step 2</span>
-                        <h3>Add items to your cart</h3>
-                        <p>Browse the menu and tap <strong>Add to Cart</strong> for each item you'd like. You can
-                            keep adding items before you check out.</p>
-                    </div>
-                </li>
-                <li class="card tl-item">
-                    <div class="prose">
-                        <span class="tag">Step 3</span>
-                        <h3>Check out with a delivery location</h3>
-                        <p>Open the cart to review your items and go to checkout.</p>
-                        <ul class="checklist">
-                            <li>Unlike normal orders, pre-orders need a <strong>delivery location</strong>. Select
-                                your floor number.</li>
-                            <li>Check the pre-order notice for your delivery date and time, and make sure you're
-                                available then.</li>
-                            <li>Tap <strong>Place Order</strong> to complete your pre-order.</li>
-                        </ul>
-                    </div>
-                    <div class="shots">
-                        <figure class="shot"><img src="img/preorder7.jpg"
-                                alt="Pre-order checkout with delivery floor selection and Place Order button"
-                                width="640" height="1387" loading="lazy"></figure>
-                    </div>
-                </li>
-                <li class="card tl-item no-shot">
-                    <div class="prose">
-                        <span class="tag">Step 4</span>
-                        <h3>Review your order</h3>
-                        <p>After placing the order you'll land on the Order screen, where pre-orders are flagged
-                            with a <strong>Preorder</strong> label. While the ordering window is open you can place
-                            another order.</p>
-                        <div class="callout"><svg aria-hidden="true">
-                                <use href="#i-clock" />
-                            </svg><span>As with normal orders, you can only <strong>cancel</strong> a pre-order
-                                during the grace period after checkout. A countdown shows how long you have left.
-                                Once it ends, the pre-order can no longer be canceled.</span></div>
-                    </div>
-                </li>
-            </ol>
 
-            <div class="section">
-                <h2 class="section-title">Order status flow</h2>
-                <p class="section-intro">What each status on a pre-order means.</p>
+                    <div class="preorder-body">
+                        <div class="preorder-panel" id="pre-panel-0" role="tabpanel" aria-labelledby="pre-tab-0">
+                            <div class="preorder-panel-grid">
+                                <div class="step-prose">
+                                    <h3 class="step-heading">Log in and locate pre-order terminals</h3>
+                                    <p>Open GNT EAT and sign in. The home screen lists two types of terminals:
+                                        <strong>normal terminals</strong> for standard pickup and <strong>pre-order
+                                            terminals</strong> for scheduled floor delivery.</p>
+                                    <div class="inline-note">Pre-order terminals appear automatically while their
+                                        ordering window is open, following the opening and closing schedule set by the
+                                        café.</div>
+                                </div>
+                                <div class="device-col">
+                                    <figure class="device-frame" role="button" tabindex="0"
+                                        data-zoom-src="img/preorder1.jpg"
+                                        data-zoom-caption="Home screen listing normal and pre-order terminals">
+                                        <img src="img/preorder1.jpg"
+                                            alt="Home screen listing normal and pre-order terminals" width="640"
+                                            height="1387">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
 
-                <div class="status-flow">
-                    <div class="card status-card">
-                        <h3><span class="status-dot" style="background:#06b6d4"></span>Sent<span
-                                class="n">1</span></h3>
-                        <p>Your order was placed within the ordering window. You can cancel it until the grace-period
-                            countdown ends, and place more orders while the window is open.</p>
-                        <figure class="shot"><img src="img/preorder8.jpg"
-                                alt="Pre-order with status Order sent and a Cancel order button" width="640"
-                                height="1387" loading="lazy"></figure>
-                    </div>
-                    <div class="card status-card">
-                        <h3><span class="status-dot" style="background:#f97316"></span>Preparing<span
-                                class="n">2</span></h3>
-                        <p>The ordering window has closed and the café is preparing your order. No new orders can be
-                            placed.</p>
-                        <figure class="shot"><img src="img/preorder9.jpg" alt="Pre-orders with status Preparing"
-                                width="640" height="1385" loading="lazy"></figure>
-                    </div>
-                    <div class="card status-card">
-                        <h3><span class="status-dot" style="background:#292524"></span>Completed<span
-                                class="n">3</span></h3>
-                        <p>Delivered. The status changes to Completed automatically after delivery and the
-                            clean-up hour.</p>
-                        <figure class="shot"><img src="img/preorder10.jpg"
-                                alt="Order history showing Completed and Rejected pre-orders" width="640"
-                                height="1385" loading="lazy"></figure>
+                        <div class="preorder-panel" id="pre-panel-1" role="tabpanel" aria-labelledby="pre-tab-1" hidden>
+                            <div class="preorder-panel-grid">
+                                <div class="step-prose">
+                                    <h3 class="step-heading">Select a pre-order terminal</h3>
+                                    <p>Tap an available pre-order terminal on the home screen to open its menu and check
+                                        the scheduled delivery date and time window.</p>
+                                </div>
+                                <div class="device-col">
+                                    <figure class="device-frame" role="button" tabindex="0"
+                                        data-zoom-src="img/preorder2.jpg"
+                                        data-zoom-caption="Selecting a pre-order terminal on the home screen">
+                                        <img src="img/preorder2.jpg" alt="Selecting a pre-order terminal" width="640"
+                                            height="1387">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="preorder-panel" id="pre-panel-2" role="tabpanel" aria-labelledby="pre-tab-2" hidden>
+                            <div class="preorder-panel-grid no-device">
+                                <div class="step-prose">
+                                    <h3 class="step-heading">Add items to your cart</h3>
+                                    <p>Browse the pre-order menu and tap <strong>Add to Cart</strong> for each food or
+                                        drink item you would like delivered. You can continue adding multiple items
+                                        before heading to checkout.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="preorder-panel" id="pre-panel-3" role="tabpanel" aria-labelledby="pre-tab-3" hidden>
+                            <div class="preorder-panel-grid">
+                                <div class="step-prose">
+                                    <h3 class="step-heading">Check out with your delivery floor</h3>
+                                    <p>Open your cart to review your order and complete checkout.</p>
+                                    <ul class="step-list-items">
+                                        <li>Unlike normal pickup orders, pre-orders require a <strong>delivery
+                                                location</strong>. Select your office floor number.</li>
+                                        <li>Verify the pre-order notice for the delivery date and time, and make sure
+                                            you will be available to receive your items.</li>
+                                        <li>Tap <strong>Place Order</strong> to confirm your pre-order.</li>
+                                    </ul>
+                                </div>
+                                <div class="device-col">
+                                    <figure class="device-frame" role="button" tabindex="0"
+                                        data-zoom-src="img/preorder7.jpg"
+                                        data-zoom-caption="Pre-order checkout with floor delivery selector and Place Order button">
+                                        <img src="img/preorder7.jpg"
+                                            alt="Pre-order checkout with delivery floor selection and Place Order button"
+                                            width="640" height="1387">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="preorder-panel" id="pre-panel-4" role="tabpanel" aria-labelledby="pre-tab-4" hidden>
+                            <div class="preorder-panel-grid no-device">
+                                <div class="step-prose">
+                                    <h3 class="step-heading">Review your order and cancellation window</h3>
+                                    <p>After placing your pre-order, you will land on the Order screen where it is
+                                        marked with a <strong>Preorder</strong> label. You can place additional orders
+                                        as long as the ordering window remains open.</p>
+                                    <div class="inline-note">As with normal orders, you can only <strong>cancel</strong>
+                                        a pre-order during the short grace period immediately after checkout. A live
+                                        countdown shows how much time remains; once it ends, the pre-order can no longer
+                                        be canceled.</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <p class="sub-title">Other outcomes</p>
-                <div class="grid grid-2">
-                    <div class="card status-card">
-                        <h3><span class="status-dot" style="background:#f87171"></span>Rejected</h3>
-                        <p>The café staff rejected the order. It moves to your order history as Rejected.</p>
+                <!-- Pre-order Status Flow -->
+                <div class="status-section reveal">
+                    <h3 class="pillars-subheading">Pre-order status flow</h3>
+                    <div class="status-grid">
+                        <article class="status-column">
+                            <div class="status-head">
+                                <span class="status-dot" style="background-color:#0891b2" aria-hidden="true"></span>
+                                <h4 class="status-title">Sent</h4>
+                                <span class="status-step-num">Stage 1</span>
+                            </div>
+                            <p class="status-desc">Your order was submitted within the ordering window. Cancel before
+                                the grace-period countdown ends, or place more orders while the window stays open.</p>
+                            <figure class="device-frame" role="button" tabindex="0" data-zoom-src="img/preorder8.jpg"
+                                data-zoom-caption="Pre-order showing Order sent status and Cancel order option">
+                                <img src="img/preorder8.jpg"
+                                    alt="Pre-order with status Order sent and a Cancel order button" width="640"
+                                    height="1387">
+                            </figure>
+                        </article>
+
+                        <article class="status-column">
+                            <div class="status-head">
+                                <span class="status-dot" style="background-color:#d97706" aria-hidden="true"></span>
+                                <h4 class="status-title">Preparing</h4>
+                                <span class="status-step-num">Stage 2</span>
+                            </div>
+                            <p class="status-desc">The ordering window has closed and the café team is preparing your
+                                pre-order. No new pre-orders can be placed for this window.</p>
+                            <figure class="device-frame" role="button" tabindex="0" data-zoom-src="img/preorder9.jpg"
+                                data-zoom-caption="Pre-order showing Preparing status">
+                                <img src="img/preorder9.jpg" alt="Pre-orders with status Preparing" width="640"
+                                    height="1385">
+                            </figure>
+                        </article>
+
+                        <article class="status-column">
+                            <div class="status-head">
+                                <span class="status-dot" style="background-color:#171513" aria-hidden="true"></span>
+                                <h4 class="status-title">Completed</h4>
+                                <span class="status-step-num">Stage 3</span>
+                            </div>
+                            <p class="status-desc">Delivered to your floor. The status transitions to Completed
+                                automatically after delivery and the clean-up hour.</p>
+                            <figure class="device-frame" role="button" tabindex="0" data-zoom-src="img/preorder10.jpg"
+                                data-zoom-caption="Order history showing Completed and Rejected pre-orders">
+                                <img src="img/preorder10.jpg"
+                                    alt="Order history showing Completed and Rejected pre-orders" width="640"
+                                    height="1385">
+                            </figure>
+                        </article>
                     </div>
-                    <div class="card status-card">
-                        <h3><span class="status-dot" style="background:#a8a29e"></span>Canceled</h3>
-                        <p>You canceled the order yourself before the grace-period countdown ended.</p>
+
+                    <div class="outcomes-row">
+                        <div class="outcome-item">
+                            <h3><span class="status-dot" style="background-color:#dc2626"
+                                    aria-hidden="true"></span>Rejected</h3>
+                            <p>The café staff could not fulfill and rejected the order. It moves to your order history
+                                marked as Rejected.</p>
+                        </div>
+                        <div class="outcome-item">
+                            <h3><span class="status-dot" style="background-color:#8c867c"
+                                    aria-hidden="true"></span>Canceled</h3>
+                            <p>You canceled the pre-order yourself before the post-checkout grace-period countdown
+                                ended.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= FAQ ================= -->
-        <section id="page-faq" class="page" aria-labelledby="faq-title" hidden>
-            <div class="page-head">
-                <span class="eyebrow">Help centre</span>
-                <h1 class="page-title" id="faq-title">FAQ &amp; rules</h1>
-                <p class="lead">Answers to common questions, plus the rules every EAT user agrees to.</p>
-            </div>
-
-            <div class="faq-layout">
-                <div>
-                    <label class="search">
-                        <span class="sr-only">Search questions</span>
-                        <svg aria-hidden="true">
-                            <use href="#i-search" />
-                        </svg>
-                        <input type="search" id="faq-search" placeholder="Search questions…" autocomplete="off">
-                    </label>
-
-                    <div class="card faq-list" id="faq-list">
-                        <details class="faq-item">
-                            <summary>How do I log in for the first time?<span class="chev"><svg aria-hidden="true">
-                                        <use href="#i-chev" />
-                                    </svg></span></summary>
-                            <div class="answer">Log in with your company email through Single Sign-On (SSO) using
-                                Google, Apple or Microsoft. Just choose your provider on the login screen. If you
-                                can't log in, please contact HR.</div>
-                        </details>
-                        <details class="faq-item">
-                            <summary>How do I know when my order is ready?<span class="chev"><svg aria-hidden="true">
-                                        <use href="#i-chev" />
-                                    </svg></span></summary>
-                            <div class="answer">Track your order in the Order tab of the app. Its status moves from
-                                "Sent" to "Preparing" and finally to "Ready for Pickup". You'll also get a push
-                                notification at the "Preparing" and "Ready for Pickup" stages.</div>
-                        </details>
-                        <details class="faq-item">
-                            <summary>What happens when my tokens expire?<span class="chev"><svg aria-hidden="true">
-                                        <use href="#i-chev" />
-                                    </svg></span></summary>
-                            <div class="answer">Tokens are valid for a limited time, and the expiry countdown is
-                                always shown on the app's home screen. Unused tokens are forfeited when they expire,
-                                but your balance refreshes every month.</div>
-                        </details>
-                        <details class="faq-item">
-                            <summary>Can I cancel or change my order?<span class="chev"><svg aria-hidden="true">
-                                        <use href="#i-chev" />
-                                    </svg></span></summary>
-                            <div class="answer">You can't change an order, but you can <strong>cancel</strong> it
-                                from the Order page during a short grace period. After checkout, a countdown shows how
-                                long you have left to cancel. Once the countdown ends, the order can no longer be
-                                canceled. The same rule applies to pre-orders.</div>
-                        </details>
-                        <details class="faq-item">
-                            <summary>Can I top up tokens with cash?<span class="chev"><svg aria-hidden="true">
-                                        <use href="#i-chev" />
-                                    </svg></span></summary>
-                            <div class="answer">No. Cash top-ups aren't accepted at the moment.</div>
-                        </details>
-                        <details class="faq-item">
-                            <summary>I can't find my order at the counter. What should I do?<span class="chev"><svg
-                                        aria-hidden="true">
-                                        <use href="#i-chev" />
-                                    </svg></span></summary>
-                            <div class="answer">First check that your order status is "Ready for Pickup". If you
-                                still can't find it, let the café staff know. They'll look into it and remake the
-                                order if needed.</div>
-                        </details>
-                        <details class="faq-item">
-                            <summary>Can I order directly at the café counter?<span class="chev"><svg
-                                        aria-hidden="true">
-                                        <use href="#i-chev" />
-                                    </svg></span></summary>
-                            <div class="answer">No. The café doesn't take direct orders, so please use the mobile
-                                app.</div>
-                        </details>
-                        <details class="faq-item">
-                            <summary>Can I pick up an order for a colleague?<span class="chev"><svg
-                                        aria-hidden="true">
-                                        <use href="#i-chev" />
-                                    </svg></span></summary>
-                            <div class="answer">Yes. Ask your colleague for a screenshot of their Pickup QR code and
-                                scan it at the counter before collecting the items.</div>
-                        </details>
-                        <details class="faq-item">
-                            <summary>I forgot to pick up my order. Can I get a refund?<span class="chev"><svg
-                                        aria-hidden="true">
-                                        <use href="#i-chev" />
-                                    </svg></span></summary>
-                            <div class="answer">No. Accepted orders aren't refundable, and uncollected items are
-                                discarded at the end of the day.</div>
-                        </details>
-                        <p class="faq-empty" id="faq-empty" hidden>No questions match your search.</p>
-                    </div>
+        <!-- ================= FAQ & RULES (#faq) ================= -->
+        <section class="band" id="faq" aria-labelledby="faq-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title" id="faq-title">Answers and program policies</h2>
+                    <p class="section-desc">Search frequently asked questions about sign-in, tokens, cancellations, and
+                        pickups, alongside the program rules every EAT user agrees to.</p>
                 </div>
 
-                <aside class="card rules" aria-labelledby="rules-title">
-                    <h3 id="rules-title">Rules &amp; regulations</h3>
-                    <div class="rule">
-                        <div class="icon-badge"><svg aria-hidden="true">
-                                <use href="#i-user" />
-                            </svg></div>
-                        <div>
-                            <h4>Personal use</h4>
+                <div class="faq-grid reveal">
+                    <div>
+                        <div class="search-field">
+                            <label class="sr-only" for="faq-search">Search questions</label>
+                            <svg aria-hidden="true">
+                                <use href="#i-search" />
+                            </svg>
+                            <input class="search-input" type="search" id="faq-search"
+                                placeholder="Search questions about tokens, pickups, cancellations..."
+                                autocomplete="off">
+                            <button class="search-clear" id="faq-clear" type="button" aria-label="Clear search"
+                                hidden>&times;</button>
+                        </div>
+
+                        <div class="faq-accordion" id="faq-list">
+                            <details class="faq-item">
+                                <summary>How do I log in for the first time?
+                                    <span class="faq-chev"><svg aria-hidden="true">
+                                            <use href="#i-chev" />
+                                        </svg></span>
+                                </summary>
+                                <div class="faq-answer">Log in with your company email through Single Sign-On (SSO)
+                                    using Google, Apple, or Microsoft. Choose your provider on the login screen. If you
+                                    cannot log in, please contact HR.</div>
+                            </details>
+
+                            <details class="faq-item">
+                                <summary>How do I know when my order is ready?
+                                    <span class="faq-chev"><svg aria-hidden="true">
+                                            <use href="#i-chev" />
+                                        </svg></span>
+                                </summary>
+                                <div class="faq-answer">Track your order in the Order tab of the app. Its status moves
+                                    from "Sent" to "Preparing" and finally to "Ready for Pickup". You will also receive
+                                    a push notification at the "Preparing" and "Ready for Pickup" stages.</div>
+                            </details>
+
+                            <details class="faq-item">
+                                <summary>What happens when my tokens expire?
+                                    <span class="faq-chev"><svg aria-hidden="true">
+                                            <use href="#i-chev" />
+                                        </svg></span>
+                                </summary>
+                                <div class="faq-answer">Tokens are valid for a limited time, and the expiry countdown is
+                                    always shown on the app's home screen. Unused tokens are forfeited when they expire,
+                                    and your balance refreshes every month.</div>
+                            </details>
+
+                            <details class="faq-item">
+                                <summary>Can I cancel or change my order?
+                                    <span class="faq-chev"><svg aria-hidden="true">
+                                            <use href="#i-chev" />
+                                        </svg></span>
+                                </summary>
+                                <div class="faq-answer">You cannot change an order, but you can <strong>cancel</strong>
+                                    it from the Order page during a short grace period. After checkout, a countdown
+                                    shows how long you have left to cancel. Once the countdown ends, the order can no
+                                    longer be canceled. The same rule applies to pre-orders.</div>
+                            </details>
+
+                            <details class="faq-item">
+                                <summary>Can I top up tokens with cash?
+                                    <span class="faq-chev"><svg aria-hidden="true">
+                                            <use href="#i-chev" />
+                                        </svg></span>
+                                </summary>
+                                <div class="faq-answer">No. Cash top-ups are not accepted at the moment.</div>
+                            </details>
+
+                            <details class="faq-item">
+                                <summary>I cannot find my order at the counter. What should I do?
+                                    <span class="faq-chev"><svg aria-hidden="true">
+                                            <use href="#i-chev" />
+                                        </svg></span>
+                                </summary>
+                                <div class="faq-answer">First check that your order status is "Ready for Pickup". If you
+                                    still cannot find it, let the café staff know. They will look into it and remake the
+                                    order if needed.</div>
+                            </details>
+
+                            <details class="faq-item">
+                                <summary>Can I order directly at the café counter?
+                                    <span class="faq-chev"><svg aria-hidden="true">
+                                            <use href="#i-chev" />
+                                        </svg></span>
+                                </summary>
+                                <div class="faq-answer">No. The café does not take direct walk-up orders, so please place
+                                    every order through the mobile app.</div>
+                            </details>
+
+                            <details class="faq-item">
+                                <summary>Can I pick up an order for a colleague?
+                                    <span class="faq-chev"><svg aria-hidden="true">
+                                            <use href="#i-chev" />
+                                        </svg></span>
+                                </summary>
+                                <div class="faq-answer">Yes. Ask your colleague for a screenshot of their Pickup QR code
+                                    and scan it at the counter scanner before collecting the items.</div>
+                            </details>
+
+                            <details class="faq-item">
+                                <summary>I forgot to pick up my order. Can I get a refund?
+                                    <span class="faq-chev"><svg aria-hidden="true">
+                                            <use href="#i-chev" />
+                                        </svg></span>
+                                </summary>
+                                <div class="faq-answer">No. Accepted orders are not refundable, and uncollected items
+                                    are discarded at the end of the day.</div>
+                            </details>
+
+                            <p class="faq-empty" id="faq-empty" hidden>No questions match your search. Try searching for
+                                "tokens", "QR", or "cancel".</p>
+                        </div>
+                    </div>
+
+                    <aside class="rules-panel" aria-labelledby="rules-title">
+                        <h3 class="rules-panel-title" id="rules-title">Rules &amp; regulations</h3>
+
+                        <div class="rule-entry">
+                            <h3>
+                                <svg aria-hidden="true">
+                                    <use href="#i-user" />
+                                </svg>Personal use
+                            </h3>
                             <p>Tokens are for your own use. You may not use them to buy items for resale.</p>
                         </div>
-                    </div>
-                    <div class="rule">
-                        <div class="icon-badge"><svg aria-hidden="true">
-                                <use href="#i-shield" />
-                            </svg></div>
-                        <div>
-                            <h4>Compliance &amp; misuse</h4>
-                            <p>Management may review order histories to ensure compliance with company policies,
-                                for example on buying alcoholic drinks during work hours. Misuse may lead to
-                                suspended access.</p>
+
+                        <div class="rule-entry">
+                            <h3>
+                                <svg aria-hidden="true">
+                                    <use href="#i-shield" />
+                                </svg>Compliance &amp; misuse
+                            </h3>
+                            <p>Management may review order histories to ensure compliance with company policies, for
+                                example on buying alcoholic drinks during work hours. Misuse may lead to suspended
+                                access.</p>
                         </div>
-                    </div>
-                    <div class="help-box">Can't log in? Please contact HR. For anything else,
-                        <a href="#feedback">send us feedback</a>.</div>
-                </aside>
+
+                        <p class="rules-support">Cannot sign in with your work email? Please contact HR. For café or app
+                            suggestions, <a href="#feedback">share your feedback</a>.</p>
+                    </aside>
+                </div>
             </div>
         </section>
 
-        <!-- ================= FEEDBACK ================= -->
-        <section id="page-feedback" class="page" aria-labelledby="feedback-title" hidden>
-            <div class="card feedback">
-                <div>
-                    <span class="eyebrow">Feedback</span>
-                    <h1 class="page-title" id="feedback-title">We'd love to hear from you</h1>
-                    <p class="lead">Your feedback helps us improve the app and the café. Scan the QR code or open the
-                        form to share your thoughts. Thank you!</p>
-                    <div class="hero-actions">
-                        <a class="btn btn-primary"
-                            href="https://docs.google.com/forms/d/e/1FAIpQLSeFMtLCkQezu7UX8HK1ywMkzWDtb7Do4g1xK3UleZosWpznJQ/viewform?usp=dialog"
-                            target="_blank" rel="noopener">Open feedback form<svg aria-hidden="true">
-                                <use href="#i-external" />
-                            </svg></a>
+        <!-- ================= FEEDBACK (#feedback) ================= -->
+        <section class="band band-stone" id="feedback" aria-labelledby="feedback-title">
+            <div class="container">
+                <div class="feedback-layout reveal">
+                    <div class="feedback-copy">
+                        <h2 class="section-title" id="feedback-title">Help us improve the café and app</h2>
+                        <p class="section-desc">Your feedback shapes seasonal menus, service flow, and app updates at
+                            the GnT café. Scan the QR code with your phone or open the form below to share your
+                            thoughts.</p>
+                        <div class="feedback-cta">
+                            <a class="btn btn-primary" id="feedback-form-btn"
+                                href="https://docs.google.com/forms/d/e/1FAIpQLSeFMtLCkQezu7UX8HK1ywMkzWDtb7Do4g1xK3UleZosWpznJQ/viewform?usp=dialog"
+                                target="_blank" rel="noopener">Open feedback form
+                                <svg aria-hidden="true">
+                                    <use href="#i-external" />
+                                </svg>
+                            </a>
+                        </div>
                     </div>
-                </div>
-                <div class="feedback-qr">
-                    <div class="qr-frame"><img src="img/feedback-qr.png" alt="QR code for the feedback form"
-                            width="200" height="200"></div>
-                    <p>Scan with your phone camera</p>
+
+                    <div class="feedback-qr-box">
+                        <img src="img/feedback-qr.png" alt="QR code linking to the GNT EAT staff feedback form"
+                            width="192" height="192">
+                        <p>Scan with your phone camera</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -2154,128 +1007,51 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container footer-inner">
-            <div class="footer-brand">
-                <img src="android-chrome-192x192.png" alt="" width="36" height="36">
-                <div><strong>GNT EAT</strong><br>© <span id="year">2025</span> Green Needle Tech. All rights
-                    reserved.</div>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <img src="android-chrome-192x192.png" alt="" width="36" height="36">
+                    <div>
+                        <span class="footer-brand-name">GNT EAT</span>
+                        <span>32nd-Floor Corporate Café Program</span>
+                    </div>
+                </div>
+
+                <nav class="footer-nav" aria-label="Footer">
+                    <a href="#overview">Overview</a>
+                    <a href="#how-to">How to use</a>
+                    <a href="#pre-order">Pre-order</a>
+                    <a href="#faq">FAQ &amp; rules</a>
+                    <a href="#feedback">Feedback</a>
+                </nav>
             </div>
-            <nav class="footer-links" aria-label="Footer">
-                <a href="#overview">Overview</a>
-                <a href="#how-to">How to Use</a>
-                <a href="#pre-order">Pre-order</a>
-                <a href="#faq">FAQ &amp; Rules</a>
-                <a href="#feedback">Feedback</a>
-            </nav>
-        </div>
-        <div class="container footer-legal">
-            <a href="https://privacypolicy-eat.greenneedle.io/" target="_blank" rel="noopener">Terms &amp;
-                Conditions</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://privacypolicy-eat.greenneedle.io/" target="_blank" rel="noopener">Privacy Policy</a>
+
+            <div class="footer-bottom">
+                <span>&copy; <span id="year">2026</span> Green Needle Tech. All rights reserved.</span>
+                <div class="footer-legal">
+                    <a href="https://privacypolicy-eat.greenneedle.io/" target="_blank" rel="noopener">Terms &amp;
+                        Conditions</a>
+                    <a href="https://privacypolicy-eat.greenneedle.io/" target="_blank" rel="noopener">Privacy
+                        Policy</a>
+                </div>
+            </div>
         </div>
     </footer>
 
-    <script>
-        (function () {
-            // ---- Page routing (keeps the existing #overview, #how-to, #pre-order, #faq, #feedback links working)
-            var routes = {
-                '#overview': 'page-overview',
-                '#how-to': 'page-how-to',
-                '#pre-order': 'page-preorder',
-                '#faq': 'page-faq',
-                '#feedback': 'page-feedback'
-            };
-            var pages = document.querySelectorAll('.page');
-            var navLinks = document.querySelectorAll('.nav-link');
-            var firstLoad = true;
+    <!-- Accessible screenshot lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged app screen" hidden>
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close enlarged preview">
+            <svg aria-hidden="true">
+                <use href="#i-close" />
+            </svg>
+        </button>
+        <div class="lightbox-inner">
+            <img id="lightbox-img" src="" alt="">
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+    </div>
 
-            function route() {
-                var id = routes[location.hash] || 'page-overview';
-                pages.forEach(function (p) { p.hidden = p.id !== id; });
-                navLinks.forEach(function (a) {
-                    if (a.dataset.page === id) a.setAttribute('aria-current', 'page');
-                    else a.removeAttribute('aria-current');
-                });
-                var active = document.querySelector('.nav-link[aria-current]');
-                if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest', inline: 'center' });
-                if (!firstLoad) window.scrollTo(0, 0);
-                firstLoad = false;
-            }
-            window.addEventListener('hashchange', route);
-            route();
-
-            // ---- How-to stepper
-            var tabs = Array.prototype.slice.call(document.querySelectorAll('.step-tab'));
-            var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-            var prev = document.getElementById('step-prev');
-            var next = document.getElementById('step-next');
-            var bar = document.getElementById('step-progress');
-            var current = 0;
-
-            function showStep(i, focus) {
-                current = Math.max(0, Math.min(tabs.length - 1, i));
-                tabs.forEach(function (t, n) {
-                    var on = n === current;
-                    t.setAttribute('aria-selected', on ? 'true' : 'false');
-                    t.tabIndex = on ? 0 : -1;
-                    t.classList.toggle('done', n < current);
-                    panels[n].hidden = !on;
-                });
-                prev.disabled = current === 0;
-                next.disabled = current === tabs.length - 1;
-                bar.style.width = ((current + 1) / tabs.length * 100) + '%';
-                revealTab();
-                if (focus) tabs[current].focus();
-            }
-
-            // On narrow screens the step list scrolls sideways: keep the active step visible
-            function revealTab() {
-                var list = tabs[0].closest('.step-list');
-                var li = tabs[current].parentNode;
-                if (list.scrollWidth > list.clientWidth) {
-                    list.scrollLeft = li.offsetLeft - list.offsetLeft - 8;
-                }
-            }
-
-            // After Prev/Next, bring the top of the new step into view if it's scrolled away
-            function toStepTop() {
-                var stepper = document.querySelector('.stepper');
-                var top = stepper.getBoundingClientRect().top;
-                if (top < 0) window.scrollTo(0, window.pageYOffset + top - 90);
-            }
-
-            tabs.forEach(function (t, n) {
-                t.addEventListener('click', function () { showStep(n); });
-                t.addEventListener('keydown', function (e) {
-                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); showStep(current + 1, true); }
-                    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); showStep(current - 1, true); }
-                });
-            });
-            prev.addEventListener('click', function () { showStep(current - 1); toStepTop(); });
-            next.addEventListener('click', function () { showStep(current + 1); toStepTop(); });
-            showStep(0);
-            window.addEventListener('hashchange', function () { if (location.hash === '#how-to') revealTab(); });
-
-            // ---- FAQ search
-            var search = document.getElementById('faq-search');
-            var items = document.querySelectorAll('#faq-list .faq-item');
-            var empty = document.getElementById('faq-empty');
-            search.addEventListener('input', function () {
-                var q = search.value.trim().toLowerCase();
-                var shown = 0;
-                items.forEach(function (d) {
-                    var match = !q || d.textContent.toLowerCase().indexOf(q) !== -1;
-                    d.hidden = !match;
-                    if (match) shown++;
-                    d.open = !!q && match && shown <= 3;
-                });
-                empty.hidden = shown !== 0;
-            });
-
-            document.getElementById('year').textContent = new Date().getFullYear();
-        })();
-    </script>
+    <script src="app.js" defer></script>
 </body>
 
 </html>
